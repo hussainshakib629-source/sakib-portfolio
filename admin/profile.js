@@ -77,7 +77,7 @@ export async function renderHeroModule(container) {
     { name: 'hero_cta_primary', label: 'Primary CTA Button Label' },
     { name: 'hero_cta_secondary', label: 'Secondary CTA Button Label' },
     { name: 'hero_tagline', label: 'Side Script Accent (e.g. Dream Create Grow)' },
-    { name: 'intro_video_url', label: 'Optional Intro Video URL', type: 'url', placeholder: 'https://...' }
+    { name: 'intro_video_url', label: 'Optional Intro Video URL (MP4/WebM or link — upload in Media Library)', type: 'url', placeholder: 'https://...' }
   ]);
 }
 

@@ -60,11 +60,18 @@ export function applyThemeConfig(theme = {}) {
   root.setProperty('--soft-sage', merged.softSage);
   root.setProperty('--primary-sage', merged.primarySage);
   root.setProperty('--deep-sage', merged.deepSage);
+  root.setProperty('--deep-teal', merged.deepSage || '#173B3A');
+  root.setProperty('--forest-teal', merged.forestTeal || '#285653');
+  root.setProperty('--muted-teal', merged.primarySage || '#47736C');
+  root.setProperty('--warm-copper', merged.warmCopper || merged.buttonBg || '#B88D63');
+  root.setProperty('--champagne', merged.champagne || merged.softSage || '#D6C5A7');
+  root.setProperty('--warm-ivory', merged.bgPrimary || '#F0EDE4');
+  root.setProperty('--deep-charcoal', merged.textDark || '#202927');
   root.setProperty('--text-dark', merged.textDark);
   root.setProperty('--text-secondary', merged.textSecondary);
   root.setProperty('--surface-white', merged.surfaceWhite);
   root.setProperty('--border-color', merged.borderColor);
-  root.setProperty('--btn-primary-bg', merged.buttonBg || merged.deepSage);
+  root.setProperty('--btn-primary-bg', merged.buttonBg || merged.warmCopper || '#B88D63');
   root.setProperty('--btn-primary-text', merged.buttonText || '#FFFFFF');
 }
 

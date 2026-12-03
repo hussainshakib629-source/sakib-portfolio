@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Animations & Scroll Reveal States
+   Animations & Cinematic Depth Helpers
    ========================================================================== */
 @keyframes shimmer {
   0% {
@@ -12,17 +12,17 @@
 
 @keyframes floatSlow {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translateZ(56px) translateY(0px);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateZ(56px) translateY(-7px);
   }
 }
 
 .reveal-up {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 650ms var(--ease-out), transform 650ms var(--ease-out);
+  transform: translateY(24px);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
 }
 
 .reveal-up.is-visible {

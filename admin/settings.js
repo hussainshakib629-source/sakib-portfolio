@@ -29,12 +29,14 @@ export async function renderThemeCustomizerModule(container) {
   let theme = { ...DEFAULT_THEME, ...(settings.theme_config || {}) };
 
   const colorKeys = [
-    ['bgPrimary', 'Primary Background'],
-    ['bgSecondary', 'Secondary Background'],
-    ['softSage', 'Soft Sage Accent'],
-    ['primarySage', 'Primary Sage'],
-    ['deepSage', 'Deep Sage (Accent)'],
-    ['textDark', 'Main Text'],
+    ['deepSage', 'Deep Teal (Primary Brand)'],
+    ['forestTeal', 'Forest Teal'],
+    ['primarySage', 'Muted Teal'],
+    ['warmCopper', 'Warm Copper Accent'],
+    ['champagne', 'Soft Champagne'],
+    ['bgPrimary', 'Warm Ivory Background'],
+    ['bgSecondary', 'Secondary Ivory'],
+    ['textDark', 'Deep Charcoal Text'],
     ['textSecondary', 'Secondary Text'],
     ['buttonBg', 'Button Background'],
     ['buttonText', 'Button Text'],
@@ -44,7 +46,7 @@ export async function renderThemeCustomizerModule(container) {
   function render() {
     container.innerHTML = renderAdminCard(
       'Theme Customizer (Live Preview)',
-      `<button type="button" class="btn btn--outline btn--sm" id="reset-sage-btn">Reset Sage &amp; Ivory Preset</button>`,
+      `<button type="button" class="btn btn--outline btn--sm" id="reset-sage-btn">Reset Deep Teal &amp; Ivory Preset</button>`,
       `
       <form id="theme-form" class="form-grid">
         <div class="color-grid">
@@ -52,10 +54,10 @@ export async function renderThemeCustomizerModule(container) {
             .map(
               ([key, label]) => `
             <label class="color-field">
-              <input type="color" name="${key}" value="${escapeHtml(theme[key] || '#526D59')}">
+              <input type="color" name="${key}" value="${escapeHtml(theme[key] || '#173B3A')}">
               <div>
                 <strong style="display:block;font-size:0.84rem;">${escapeHtml(label)}</strong>
-                <span style="font-size:0.76rem;color:var(--text-secondary);" data-hex="${key}">${escapeHtml(theme[key])}</span>
+                <span style="font-size:0.76rem;color:var(--text-secondary);" data-hex="${key}">${escapeHtml(theme[key] || '')}</span>
               </div>
             </label>
           `
@@ -63,10 +65,10 @@ export async function renderThemeCustomizerModule(container) {
             .join('')}
         </div>
 
-        <div class="admin-card" id="theme-preview-box" style="background:var(--bg-primary);border-color:var(--border-color);color:var(--text-dark);">
-          <span class="eyebrow" style="color:var(--deep-sage);">Live Preview</span>
+        <div class="admin-card" id="theme-preview-box" style="background:var(--deep-teal);border-color:var(--border-color);color:var(--warm-ivory);">
+          <span class="eyebrow" style="color:var(--champagne);">Live Preview</span>
           <h3 style="font-family:var(--font-display);font-weight:800;margin-block:0.4rem;">SAKIB Portfolio Theme</h3>
-          <p style="color:var(--text-secondary);margin-bottom:0.85rem;">Preview how your Sage Green &amp; Ivory palette looks before applying.</p>
+          <p style="color:var(--champagne);margin-bottom:0.85rem;">Preview how your Deep Teal, Copper, Champagne &amp; Ivory palette looks before applying.</p>
           <span class="btn btn--sm" style="background:var(--btn-primary-bg);color:var(--btn-primary-text);">Primary Button</span>
         </div>
 

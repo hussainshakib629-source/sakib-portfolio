@@ -7,14 +7,15 @@
  *
  * For local development, you can optionally create an untracked `js/env.local.js`
  * that sets `window.__SAKIB_CONFIG__ = { SUPABASE_URL: '...', SUPABASE_ANON_KEY: '...' }`.
- * For GitHub Pages deployment, paste your public URL and publishable key below.
  */
 
 const runtimeConfig = (typeof window !== 'undefined' && window.__SAKIB_CONFIG__) || {};
 
 export const APP_CONFIG = {
   SUPABASE_URL: runtimeConfig.SUPABASE_URL || 'https://ijzindjavmabajughhat.supabase.co',
-  SUPABASE_ANON_KEY: runtimeConfig.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqemluZGphdm1hYmFqdWdoaGF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDI2ODEsImV4cCI6MjExMTg3ODY4MX0.rIo2ExZxyojBvB1DadET9iURfZW8qKGirU-iijKU4Gs',
+  SUPABASE_ANON_KEY:
+    runtimeConfig.SUPABASE_ANON_KEY ||
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqemluZGphdm1hYmFqdWdoaGF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDI2ODEsImV4cCI6MjExMTg3ODY4MX0.rIo2ExZxyojBvB1DadET9iURfZW8qKGirU-iijKU4Gs',
   SITE_NAME: 'SAKIB',
   ADMIN_LOGIN_PATH: './login.html',
   ADMIN_DASHBOARD_PATH: './index.html',
@@ -22,16 +23,19 @@ export const APP_CONFIG = {
 };
 
 export const DEFAULT_THEME = {
-  bgPrimary: '#F8FAF6',
-  bgSecondary: '#EFF3EC',
-  softSage: '#DCE8DC',
-  primarySage: '#91AA91',
-  deepSage: '#526D59',
-  textDark: '#26352C',
-  textSecondary: '#6F7B70',
-  surfaceWhite: '#FFFFFF',
-  borderColor: '#E3E9E1',
-  buttonBg: '#526D59',
+  bgPrimary: '#F0EDE4',
+  bgSecondary: '#E5E0D4',
+  softSage: '#D6C5A7',
+  primarySage: '#47736C',
+  deepSage: '#173B3A',
+  forestTeal: '#285653',
+  warmCopper: '#B88D63',
+  champagne: '#D6C5A7',
+  textDark: '#202927',
+  textSecondary: '#4E5D59',
+  surfaceWhite: '#FAF8F3',
+  borderColor: '#D8D2C5',
+  buttonBg: '#B88D63',
   buttonText: '#FFFFFF'
 };
 
@@ -75,18 +79,28 @@ export const STORAGE_BUCKETS = {
     ]
   },
   'general-media': {
-    label: 'General Media',
-    maxBytes: 10 * 1024 * 1024,
-    allowedTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml', 'application/pdf']
+    label: 'General Media & Video',
+    maxBytes: 50 * 1024 * 1024,
+    allowedTypes: [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'image/gif',
+      'image/svg+xml',
+      'application/pdf',
+      'video/mp4',
+      'video/webm'
+    ]
   }
 };
 
 export function isSupabaseConfigured() {
+  const url = String(APP_CONFIG.SUPABASE_URL || '').trim();
+  const key = String(APP_CONFIG.SUPABASE_ANON_KEY || '').trim();
   return Boolean(
-    APP_CONFIG.SUPABASE_URL &&
-    APP_CONFIG.SUPABASE_ANON_KEY &&
-    !APP_CONFIG.SUPABASE_URL.includes('https://ijzindjavmabajughhat.supabase.co') &&
-    !APP_CONFIG.SUPABASE_ANON_KEY.includes('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqemluZGphdm1hYmFqdWdoaGF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDI2ODEsImV4cCI6MjExMTg3ODY4MX0.rIo2ExZxyojBvB1DadET9iURfZW8qKGirU-iijKU4Gs') &&
-    APP_CONFIG.SUPABASE_URL.startsWith('https://')
+    url.startsWith('https://') &&
+    key.length > 20 &&
+    !url.includes('YOUR_SUPABASE_URL') &&
+    !key.includes('YOUR_SUPABASE_PUBLISHABLE_KEY')
   );
 }

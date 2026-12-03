@@ -1,11 +1,11 @@
 /**
- * Public Portfolio Rendering Modules
- * Renders all public sections strictly from live data (or clean empty states).
+ * Public Portfolio Rendering Modules — Immersive Editorial 3D Edition
+ * Renders all public sections strictly from live Supabase data (or clean empty states).
  */
 import { DEFAULT_SECTION_VISIBILITY } from './config.js';
 import { escapeHtml, getIconSvg, sanitizeUrl } from './utils.js';
 
-const PLACEHOLDER_PORTRAIT = './assets/images/sakib-profile.jpg';
+const DEFAULT_PORTRAIT = './assets/images/sakib-profile.jpg';
 
 export function applySeoAndBrand(data) {
   const { settings, profile } = data;
@@ -66,11 +66,9 @@ export function renderNavigation(items = []) {
     .join('');
 
   if (navCtaWrap) {
-    if (ctaItem) {
-      navCtaWrap.innerHTML = `<a class="btn btn--primary btn--sm" href="${escapeHtml(sanitizeUrl(ctaItem.href) || '#contact')}">${escapeHtml(ctaItem.label)} ${getIconSvg('send', 15)}</a>`;
-    } else {
-      navCtaWrap.innerHTML = '';
-    }
+    navCtaWrap.innerHTML = ctaItem
+      ? `<a class="btn btn--primary btn--sm" href="${escapeHtml(sanitizeUrl(ctaItem.href) || '#contact')}">${escapeHtml(ctaItem.label)} ${getIconSvg('send', 15)}</a>`
+      : '';
   }
 
   mobileDrawer.innerHTML =
@@ -78,7 +76,7 @@ export function renderNavigation(items = []) {
       .map((item) => `<a class="nav-link" href="${escapeHtml(sanitizeUrl(item.href) || '#home')}">${escapeHtml(item.label)}</a>`)
       .join('') +
     (ctaItem
-      ? `<a class="btn btn--primary" style="margin-top:0.75rem;" href="${escapeHtml(sanitizeUrl(ctaItem.href) || '#contact')}">${escapeHtml(ctaItem.label)} ${getIconSvg('send', 16)}</a>`
+      ? `<a class="btn btn--primary" style="margin-top:0.85rem;" href="${escapeHtml(sanitizeUrl(ctaItem.href) || '#contact')}">${escapeHtml(ctaItem.label)} ${getIconSvg('send', 16)}</a>`
       : '');
 }
 
@@ -88,6 +86,7 @@ export function renderHero(profile) {
   const roleEl = document.getElementById('hero-role');
   const introEl = document.getElementById('hero-intro');
   const actionsEl = document.getElementById('hero-actions');
+  const metaEl = document.getElementById('hero-meta-strip');
   const portraitEl = document.getElementById('hero-portrait');
   const taglineEl = document.getElementById('hero-tagline');
 
@@ -107,28 +106,35 @@ export function renderHero(profile) {
 
   if (roleEl) roleEl.textContent = profile.professional_title || '';
   if (introEl) introEl.textContent = profile.hero_intro || '';
+
   if (taglineEl) {
-    const words = String(profile.hero_tagline || 'Dream Create Grow').trim().split(/\s+/);
-    taglineEl.innerHTML = words.map(escapeHtml).join('<br>');
+    const tag = String(profile.hero_tagline || 'Dream Create Grow').trim();
+    taglineEl.innerHTML = `<span>Creative Ethos</span><strong>${escapeHtml(tag)}</strong>`;
   }
 
   if (actionsEl) {
-    const videoBtn = profile.intro_video_url
-      ? `<a class="btn btn--ghost" href="${escapeHtml(sanitizeUrl(profile.intro_video_url))}" target="_blank" rel="noopener noreferrer">${getIconSvg('play-circle', 18)} Watch Intro</a>`
-      : '';
+    const hasVideo = Boolean(sanitizeUrl(profile.intro_video_url));
     actionsEl.innerHTML = `
       <a class="btn btn--primary" href="#portfolio">${escapeHtml(profile.hero_cta_primary || 'Explore My Work')} ${getIconSvg('arrow-right', 17)}</a>
-      <a class="btn btn--outline" href="#contact">${escapeHtml(profile.hero_cta_secondary || "Let's Work Together")}</a>
-      ${videoBtn}
+      <a class="btn btn--glass" href="#contact">${escapeHtml(profile.hero_cta_secondary || "Let's Work Together")}</a>
+      ${hasVideo ? `<a class="btn btn--glass" href="#video-showcase">${getIconSvg('play-circle', 17)} Watch Intro</a>` : ''}
     `;
   }
 
+  if (metaEl) {
+    const bits = [];
+    if (profile.availability_status) bits.push(`<span>● ${escapeHtml(profile.availability_status)}</span>`);
+    if (profile.location) bits.push(`<span>${escapeHtml(profile.location)}</span>`);
+    metaEl.innerHTML = bits.join('<span>•</span>');
+    metaEl.hidden = bits.length === 0;
+  }
+
   if (portraitEl) {
-    const imgUrl = sanitizeUrl(profile.profile_image_url) || PLACEHOLDER_PORTRAIT;
+    const imgUrl = sanitizeUrl(profile.profile_image_url) || DEFAULT_PORTRAIT;
     portraitEl.src = imgUrl;
     portraitEl.alt = `${profile.full_name || 'Sakib'} portrait`;
     portraitEl.onerror = () => {
-      if (portraitEl.src !== PLACEHOLDER_PORTRAIT) portraitEl.src = PLACEHOLDER_PORTRAIT;
+      if (portraitEl.src !== DEFAULT_PORTRAIT) portraitEl.src = DEFAULT_PORTRAIT;
     };
   }
 }
@@ -139,17 +145,28 @@ export function renderAbout(profile) {
   const bioEl = document.getElementById('about-bio');
   const pillarsEl = document.getElementById('about-pillars');
   const cvWrap = document.getElementById('about-cv-wrap');
+  const videoWrap = document.getElementById('video-showcase');
 
   if (photoEl) {
-    photoEl.src = sanitizeUrl(profile.profile_image_url) || PLACEHOLDER_PORTRAIT;
+    photoEl.src = sanitizeUrl(profile.profile_image_url) || DEFAULT_PORTRAIT;
     photoEl.alt = `${profile.full_name || 'Sakib'} profile photograph`;
   }
-  if (headingEl) headingEl.textContent = profile.about_heading || 'About Me';
+
+  if (headingEl) {
+    const raw = (profile.about_heading || 'Designing With Purpose & Precision').trim();
+    const words = raw.split(/\s+/);
+    if (words.length > 2) {
+      const tail = words.splice(-2).join(' ');
+      headingEl.innerHTML = `${escapeHtml(words.join(' '))} <span class="accent-serif">${escapeHtml(tail)}</span>`;
+    } else {
+      headingEl.textContent = raw;
+    }
+  }
 
   if (bioEl) {
     bioEl.textContent =
       profile.bio ||
-      `${profile.full_name || 'Mohammad Shahadat Hossen Sakib'} — ${profile.professional_title || 'Creative Professional'}. Biography can be customized anytime from the Admin Dashboard.`;
+      `${profile.full_name || 'Mohammad Shahadat Hossen Sakib'} — ${profile.professional_title || 'Creative Professional'}. Biography can be updated anytime from the Admin Dashboard.`;
   }
 
   if (pillarsEl) {
@@ -170,6 +187,34 @@ export function renderAbout(profile) {
       ? `<a class="btn btn--primary" href="${escapeHtml(safeCv)}" target="_blank" rel="noopener noreferrer" download>${getIconSvg('download', 17)} Download CV</a>`
       : '';
   }
+
+  // Optional Responsive HTML5 Video Showcase (ONLY rendered when owner supplies a genuine video)
+  if (videoWrap) {
+    const videoUrl = sanitizeUrl(profile.intro_video_url);
+    if (!videoUrl) {
+      videoWrap.hidden = true;
+      videoWrap.innerHTML = '';
+    } else {
+      const poster = sanitizeUrl(profile.profile_image_url) || DEFAULT_PORTRAIT;
+      const isDirectVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(videoUrl);
+      videoWrap.hidden = false;
+      videoWrap.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+          <div>
+            <span class="eyebrow" style="color:var(--champagne);">Motion Reel</span>
+            <h3 style="font-family:var(--font-display);font-size:1.35rem;font-weight:700;">Creative Introduction</h3>
+          </div>
+        </div>
+        <div class="video-showcase__frame">
+          ${
+            isDirectVideo
+              ? `<video controls playsinline muted loop preload="metadata" poster="${escapeHtml(poster)}"><source src="${escapeHtml(videoUrl)}"></video>`
+              : `<div style="display:grid;place-items:center;height:100%;padding:2rem;text-align:center;"><a class="btn btn--primary" href="${escapeHtml(videoUrl)}" target="_blank" rel="noopener noreferrer">${getIconSvg('play-circle', 18)} Open Intro Video</a></div>`
+          }
+        </div>
+      `;
+    }
+  }
 }
 
 export function renderServices(services = []) {
@@ -188,10 +233,12 @@ export function renderServices(services = []) {
   }
 
   grid.innerHTML = services
-    .map((svc) => {
+    .map((svc, idx) => {
       const safeImg = sanitizeUrl(svc.image_url);
+      const num = String(idx + 1).padStart(2, '0');
       return `
         <article class="service-card reveal-up">
+          <span class="service-card__num">${num}</span>
           ${safeImg ? `<img class="service-card__thumb" src="${escapeHtml(safeImg)}" alt="${escapeHtml(svc.title)}" loading="lazy">` : `<div class="service-card__icon">${getIconSvg(svc.icon || 'layers', 22)}</div>`}
           <h3 class="service-card__title">${escapeHtml(svc.title)}</h3>
           <p class="service-card__desc">${escapeHtml(svc.description)}</p>
@@ -243,7 +290,7 @@ export function renderSkills(skills = []) {
   if (!skills.length) {
     if (filterWrap) filterWrap.innerHTML = '';
     listEl.innerHTML = `
-      <div class="empty-state">
+      <div class="empty-state" style="grid-column: 1 / -1;">
         <div class="empty-state__icon">${getIconSvg('sparkles', 22)}</div>
         <strong>No skills visible yet</strong>
         <span>Skills can be configured and published from the Admin Dashboard.</span>
@@ -259,7 +306,11 @@ export function renderSkills(skills = []) {
     const filtered = activeCategory === 'All' ? skills : skills.filter((s) => s.category === activeCategory);
     listEl.innerHTML = filtered
       .map((skill) => {
-        const hasPct = skill.percentage !== null && skill.percentage !== undefined && skill.percentage !== '' && !Number.isNaN(Number(skill.percentage));
+        const hasPct =
+          skill.percentage !== null &&
+          skill.percentage !== undefined &&
+          skill.percentage !== '' &&
+          !Number.isNaN(Number(skill.percentage));
         const pct = hasPct ? Math.max(0, Math.min(100, Number(skill.percentage))) : null;
 
         return `
@@ -272,7 +323,7 @@ export function renderSkills(skills = []) {
               ${
                 hasPct
                   ? `<span class="skill-item__pct">${pct}%</span>`
-                  : `<span class="skill-item__pct--unset">${escapeHtml(skill.category || 'Core Skill')}</span>`
+                  : `<span class="skill-item__pct--unset">${escapeHtml(skill.category || 'Core')}</span>`
               }
             </div>
             ${skill.description ? `<p class="skill-item__desc">${escapeHtml(skill.description)}</p>` : ''}
@@ -286,7 +337,6 @@ export function renderSkills(skills = []) {
       })
       .join('');
 
-    // Ensure progress fills animate when filtered interactively
     listEl.querySelectorAll('.skill-fill[data-pct]').forEach((bar) => {
       requestAnimationFrame(() => {
         bar.style.width = `${bar.dataset.pct}%`;
@@ -403,13 +453,9 @@ export function openProjectModal(project) {
       <span class="eyebrow" style="margin-bottom:0.5rem;">${escapeHtml(project.category || 'Project')}</span>
       <h2 id="modal-proj-title" style="font-family:var(--font-display);font-size:1.65rem;font-weight:800;margin-bottom:0.75rem;">${escapeHtml(project.title)}</h2>
       ${safeCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(project.title)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:1rem;border:1px solid var(--border-color);">` : ''}
-      <p style="color:var(--text-dark);margin-bottom:0.85rem;">${escapeHtml(project.description)}</p>
+      <p style="color:var(--deep-charcoal);margin-bottom:0.85rem;">${escapeHtml(project.description)}</p>
       ${project.details ? `<p style="color:var(--text-secondary);font-size:0.94rem;white-space:pre-line;">${escapeHtml(project.details)}</p>` : ''}
-      ${
-        tools.length
-          ? `<div class="tools-tags">${tools.map((t) => `<span class="tool-tag">${escapeHtml(t)}</span>`).join('')}</div>`
-          : ''
-      }
+      ${tools.length ? `<div class="tools-tags">${tools.map((t) => `<span class="tool-tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
       ${
         gallery.length
           ? `<div class="modal-gallery">${gallery
@@ -556,7 +602,6 @@ export function renderTestimonials(testimonials = []) {
   const grid = document.getElementById('testimonials-grid');
   if (!section || !grid) return;
 
-  // Hide testimonials completely if no genuine testimonials are published
   if (!testimonials.length) {
     section.hidden = true;
     return;
@@ -579,7 +624,7 @@ export function renderTestimonials(testimonials = []) {
             </div>
             <div>
               <strong style="display:block;font-size:0.93rem;">${escapeHtml(t.client_name)}</strong>
-              <span style="font-size:0.8rem;color:var(--text-secondary);">${escapeHtml(t.client_designation || '')}</span>
+              <span style="font-size:0.8rem;color:var(--champagne);">${escapeHtml(t.client_designation || '')}</span>
             </div>
           </div>
         </article>
@@ -612,7 +657,7 @@ export function renderContact(profile, socialLinks = []) {
     }
     infoListEl.innerHTML = items.length
       ? items.join('')
-      : `<p style="font-size:0.9rem;color:var(--text-secondary);">Direct contact details can be updated anytime in Admin.</p>`;
+      : `<p style="font-size:0.92rem;color:rgba(240,237,228,0.75);">Direct contact details can be updated anytime in the Admin Dashboard.</p>`;
   }
 
   if (socialRowEl) {
@@ -635,6 +680,6 @@ export function renderFooter(settings, navigation = []) {
     const quick = navigation.filter((n) => !n.is_cta && n.is_visible !== false).slice(0, 6);
     linksEl.innerHTML =
       quick.map((n) => `<a href="${escapeHtml(sanitizeUrl(n.href) || '#home')}">${escapeHtml(n.label)}</a>`).join('') +
-      `<a href="./admin/login.html" style="opacity:0.65;">Admin</a>`;
+      `<a href="./admin/login.html" style="opacity:0.75;">Admin</a>`;
   }
 }

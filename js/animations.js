@@ -1,12 +1,11 @@
 /**
- * GSAP Scroll Animations, CSS 3D Perspective Tilt & Skill Progress Reveals
+ * Cinematic GSAP + ScrollTrigger Motion, CSS 3D Perspective Tilt & Skill Bars
  */
 
 export function initAnimationsAnd3DTilt() {
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const isTouchOnly = window.matchMedia?.('(hover: none)').matches;
 
-  // 1. Reveal elements & animate skill progress bars via IntersectionObserver
   const revealEls = document.querySelectorAll('.reveal-up');
   const skillFills = document.querySelectorAll('.skill-fill[data-pct]');
 
@@ -15,57 +14,89 @@ export function initAnimationsAnd3DTilt() {
     skillFills.forEach((el) => {
       el.style.width = `${el.dataset.pct}%`;
     });
-  } else {
-    const revealObs = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-    );
-    revealEls.forEach((el) => revealObs.observe(el));
-
-    const skillObs = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const pct = Number(entry.target.dataset.pct);
-            if (!Number.isNaN(pct)) {
-              entry.target.style.width = `${Math.max(0, Math.min(100, pct))}%`;
-            }
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.25 }
-    );
-    skillFills.forEach((el) => skillObs.observe(el));
+    return;
   }
 
-  // 2. Subtle CSS 3D perspective pointer tilt on Hero Portrait & Cards (desktop hover)
-  if (!reducedMotion && !isTouchOnly) {
-    bind3DTilt('.portrait-stage', 8);
-    bind3DTilt('.service-card', 5);
-  }
-
-  // 3. Optional GSAP enhancement for hero entrance stagger (non-blocking CDN)
-  if (!reducedMotion && window.gsap) {
+  // Register GSAP ScrollTrigger if loaded
+  const gsap = window.gsap;
+  const ScrollTrigger = window.ScrollTrigger;
+  if (gsap && ScrollTrigger) {
     try {
-      window.gsap.from('.hero__content > *', {
-        y: 18,
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Hero Entrance Choreography
+      gsap.from('.hero__content > *', {
+        y: 26,
         opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: 'power2.out',
+        duration: 0.78,
+        stagger: 0.09,
+        ease: 'power3.out',
         clearProps: 'transform,opacity'
       });
+
+      gsap.from('.portrait-stage', {
+        y: 34,
+        opacity: 0,
+        scale: 0.96,
+        duration: 0.95,
+        delay: 0.15,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+
+      // Subtle Scroll Parallax on About photo
+      if (window.innerWidth >= 920) {
+        gsap.to('.about-photo-frame', {
+          y: -18,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#about',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.8
+          }
+        });
+      }
     } catch {
-      // Safe fallback
+      // Safe fallback to IntersectionObserver below
     }
+  }
+
+  // IntersectionObserver for smooth scroll reveals across all devices
+  const revealObs = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+  );
+  revealEls.forEach((el) => revealObs.observe(el));
+
+  const skillObs = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const pct = Number(entry.target.dataset.pct);
+          if (!Number.isNaN(pct)) {
+            entry.target.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+          }
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+  skillFills.forEach((el) => skillObs.observe(el));
+
+  // Desktop 3D Perspective Pointer Tilt
+  if (!isTouchOnly) {
+    bind3DTilt('.portrait-stage', 8);
+    bind3DTilt('.service-card', 5);
+    bind3DTilt('.project-card', 4);
   }
 }
 
@@ -81,7 +112,7 @@ function bind3DTilt(selector, maxDeg = 6) {
       const y = (e.clientY - rect.top) / rect.height - 0.5;
       const rotY = (x * maxDeg * 2).toFixed(2);
       const rotX = (-y * maxDeg * 2).toFixed(2);
-      el.style.transform = `perspective(1100px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      el.style.transform = `perspective(1200px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
     });
 
     el.addEventListener('pointerleave', () => {

@@ -43,8 +43,8 @@ VALUES
     'general-media',
     'general-media',
     true,
-    10485760, -- 10 MB
-    ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml', 'application/pdf']
+    52428800, -- 50 MB
+    ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml', 'application/pdf', 'video/mp4', 'video/webm']
   )
 ON CONFLICT (id) DO UPDATE SET
   public = EXCLUDED.public,

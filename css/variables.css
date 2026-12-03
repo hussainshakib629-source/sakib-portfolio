@@ -1,39 +1,48 @@
 /* ==========================================================================
-   Design Tokens — Sage Green & Ivory Editorial System
+   Design Tokens — Deep Teal, Forest Teal, Warm Copper, Champagne & Warm Ivory
    Dynamic theme overrides from Supabase `site_settings.theme_config` update these.
    ========================================================================== */
 :root {
-  /* Core Palette */
-  --bg-primary: #F8FAF6;
-  --bg-secondary: #EFF3EC;
-  --soft-sage: #DCE8DC;
-  --primary-sage: #91AA91;
-  --deep-sage: #526D59;
-  --text-dark: #26352C;
-  --text-secondary: #6F7B70;
-  --surface-white: #FFFFFF;
-  --border-color: #E3E9E1;
+  /* Core Brand Palette */
+  --deep-teal: #173B3A;
+  --forest-teal: #285653;
+  --muted-teal: #47736C;
+  --warm-copper: #B88D63;
+  --champagne: #D6C5A7;
+  --warm-ivory: #F0EDE4;
+  --deep-charcoal: #202927;
+
+  /* Semantic & Admin-Compatible Aliases */
+  --bg-primary: #F0EDE4;
+  --bg-secondary: #E5E0D4;
+  --soft-sage: #D6C5A7;
+  --primary-sage: #47736C;
+  --deep-sage: #173B3A;
+  --text-dark: #202927;
+  --text-secondary: #4E5D59;
+  --surface-white: #FAF8F3;
+  --border-color: #D8D2C5;
 
   /* Interactive & Semantic */
-  --btn-primary-bg: #526D59;
-  --btn-primary-hover: #425A48;
+  --btn-primary-bg: #B88D63;
+  --btn-primary-hover: #A17850;
   --btn-primary-text: #FFFFFF;
   --danger: #B84A4A;
   --danger-bg: #FCEEEE;
   --warning: #9C7125;
   --warning-bg: #FDF5E6;
-  --success: #3E6B4C;
-  --success-bg: #E9F3EC;
+  --success: #285653;
+  --success-bg: #E3EEEB;
 
-  /* Typography */
+  /* Editorial Typography */
   --font-display: 'Manrope', 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Inter', 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-script: 'Caveat', cursive, Georgia, serif;
 
   /* Layout & Spacing */
-  --container-max: 1200px;
-  --nav-height: 76px;
-  --section-py: clamp(4.25rem, 7vw, 6.75rem);
+  --container-max: 1220px;
+  --nav-height: 78px;
+  --section-py: clamp(4.75rem, 7.5vw, 7.25rem);
 
   /* Radii */
   --radius-sm: 10px;
@@ -43,14 +52,14 @@
   --radius-pill: 9999px;
 
   /* Elevation */
-  --shadow-xs: 0 1px 2px rgba(38, 53, 44, 0.04);
-  --shadow-sm: 0 6px 20px rgba(38, 53, 44, 0.05);
-  --shadow-md: 0 14px 34px rgba(38, 53, 44, 0.08);
-  --shadow-lg: 0 24px 56px rgba(38, 53, 44, 0.11);
+  --shadow-xs: 0 2px 6px rgba(23, 59, 58, 0.06);
+  --shadow-sm: 0 10px 26px rgba(23, 59, 58, 0.09);
+  --shadow-md: 0 18px 42px rgba(23, 59, 58, 0.14);
+  --shadow-lg: 0 30px 68px rgba(15, 36, 35, 0.28);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-fast: 180ms var(--ease-out);
-  --transition-base: 300ms var(--ease-out);
-  --transition-slow: 520ms var(--ease-out);
+  --transition-fast: 190ms var(--ease-out);
+  --transition-base: 320ms var(--ease-out);
+  --transition-slow: 560ms var(--ease-out);
 }

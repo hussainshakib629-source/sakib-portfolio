@@ -1,12 +1,11 @@
 /**
- * Minimalist Sage Green & Ivory Three.js 3D Hero Stage
+ * Cinematic Deep Teal, Copper & Champagne Three.js 3D Hero Stage
  * ---------------------------------------------------------------------------
- * - Tasteful architectural glass planes & gentle organic floating geometry
- * - Pointer parallax + scroll depth modulation
- * - IntersectionObserver pauses rendering when offscreen
- * - Visibilitychange pauses rendering when tab is backgrounded
- * - Scales pixel ratio & mesh count down on low-powered / Android devices
- * - Respects prefers-reduced-motion (renders single crisp static frame)
+ * - Architectural translucent teal & copper depth planes + sculpted metallic ring
+ * - Smooth pointer parallax + scroll camera dolly
+ * - Automatically pauses via IntersectionObserver & visibilitychange
+ * - Scales down geometry & pixel ratio on mobile / low-power Android devices
+ * - Respects prefers-reduced-motion (renders crisp static frame)
  */
 
 export async function initHeroThreeScene(canvas) {
@@ -22,7 +21,7 @@ export async function initHeroThreeScene(canvas) {
   try {
     THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
   } catch {
-    return null; // Graceful static fallback when offline/blocked
+    return null;
   }
 
   let renderer;
@@ -34,107 +33,106 @@ export async function initHeroThreeScene(canvas) {
       powerPreference: isLowPower ? 'low-power' : 'high-performance'
     });
   } catch {
-    return null; // WebGL unavailable
+    return null;
   }
 
-  const maxDpr = isLowPower ? 1.25 : 1.75;
+  const maxDpr = isLowPower ? 1.2 : 1.75;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  camera.position.set(0, 0, 10);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(0, 0, 11);
 
-  // Soft studio lighting matching Ivory & Sage
-  const ambientLight = new THREE.AmbientLight(0xf8faf6, 1.45);
+  // Cinematic 3-point lighting (Warm Champagne key + Deep Teal fill + Copper rim)
+  const ambientLight = new THREE.AmbientLight(0xd6c5a7, 0.85);
   scene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight(0xdce8dc, 1.35);
-  keyLight.position.set(4, 5, 6);
+  const keyLight = new THREE.DirectionalLight(0xf0ede4, 1.4);
+  keyLight.position.set(5, 6, 7);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0x526d59, 0.65);
-  rimLight.position.set(-5, -3, 3);
-  scene.add(rimLight);
+  const copperLight = new THREE.PointLight(0xb88d63, 2.2, 18);
+  copperLight.position.set(-4, -2, 4);
+  scene.add(copperLight);
 
-  const group = new THREE.Group();
-  scene.add(group);
+  const stageGroup = new THREE.Group();
+  scene.add(stageGroup);
 
-  // Layered translucent sage architectural glass planes (subtle editorial depth)
-  const planeMat1 = new THREE.MeshPhysicalMaterial({
-    color: 0xdce8dc,
+  // 1. Architectural Forest-Teal & Muted-Teal Depth Panels
+  const panelMatA = new THREE.MeshPhysicalMaterial({
+    color: 0x285653,
+    transparent: true,
+    opacity: 0.45,
+    roughness: 0.3,
+    metalness: 0.15,
+    side: THREE.DoubleSide
+  });
+  const panelMatB = new THREE.MeshPhysicalMaterial({
+    color: 0x47736c,
+    transparent: true,
+    opacity: 0.28,
+    roughness: 0.4,
+    metalness: 0.1,
+    side: THREE.DoubleSide
+  });
+
+  const panelA = new THREE.Mesh(new THREE.PlaneGeometry(4.1, 5.2), panelMatA);
+  panelA.position.set(3.15, 0.25, -2.2);
+  panelA.rotation.set(0.08, -0.32, -0.05);
+  stageGroup.add(panelA);
+
+  const panelB = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 3.8), panelMatB);
+  panelB.position.set(4.35, -0.75, -3.4);
+  panelB.rotation.set(-0.06, -0.22, 0.08);
+  stageGroup.add(panelB);
+
+  // 2. Sculpted Warm Copper Architectural Ring & Wireframe Accent
+  const copperRingMat = new THREE.MeshStandardMaterial({
+    color: 0xb88d63,
     transparent: true,
     opacity: 0.42,
-    roughness: 0.35,
-    metalness: 0.02,
-    side: THREE.DoubleSide
+    roughness: 0.28,
+    metalness: 0.65
   });
-  const planeMat2 = new THREE.MeshPhysicalMaterial({
-    color: 0x91aa91,
+  const copperRing = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.028, 16, 72), copperRingMat);
+  copperRing.position.set(2.8, 0.1, -3.2);
+  copperRing.rotation.set(0.6, 0.45, 0.15);
+  stageGroup.add(copperRing);
+
+  const leftPrismMat = new THREE.MeshStandardMaterial({
+    color: 0xd6c5a7,
+    wireframe: true,
     transparent: true,
-    opacity: 0.22,
-    roughness: 0.45,
-    metalness: 0.04,
-    side: THREE.DoubleSide
+    opacity: 0.16
   });
+  const leftPrism = new THREE.Mesh(new THREE.OctahedronGeometry(1.15, 0), leftPrismMat);
+  leftPrism.position.set(-4.1, 1.85, -2.8);
+  stageGroup.add(leftPrism);
 
-  const frameA = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 4.4), planeMat1);
-  frameA.position.set(3.2, 0.3, -1.6);
-  frameA.rotation.set(0.08, -0.24, -0.06);
-  group.add(frameA);
-
-  const frameB = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.2), planeMat2);
-  frameB.position.set(4.1, -0.7, -2.6);
-  frameB.rotation.set(-0.06, -0.18, 0.08);
-  group.add(frameB);
-
-  // Minimalist sculpted sage torus ring + smooth icosahedron accents
-  const ringMat = new THREE.MeshStandardMaterial({
-    color: 0x526d59,
-    transparent: true,
-    opacity: 0.18,
-    roughness: 0.35,
-    metalness: 0.15
-  });
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.035, 16, 64), ringMat);
-  ring.position.set(-3.4, 1.65, -2.2);
-  ring.rotation.set(0.55, 0.4, 0.2);
-  group.add(ring);
-
-  const orbMat = new THREE.MeshStandardMaterial({
-    color: 0x91aa91,
-    transparent: true,
-    opacity: 0.24,
-    roughness: 0.4,
-    metalness: 0.08
-  });
-  const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), orbMat);
-  orb.position.set(1.3, 2.35, -2.0);
-  group.add(orb);
-
-  // Subtle ambient botanical dust particles (low count on mobile)
-  const particleCount = isLowPower ? 28 : 55;
+  // 3. Subtle Champagne Bokeh Dust Particles
+  const particleCount = isLowPower ? 32 : 68;
   const positions = new Float32Array(particleCount * 3);
   for (let i = 0; i < particleCount; i++) {
-    positions[i * 3] = (Math.random() - 0.5) * 14;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * 8;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * 5 - 1.5;
+    positions[i * 3] = (Math.random() - 0.5) * 16;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 9;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1.5;
   }
   const particleGeo = new THREE.BufferGeometry();
   particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   const particleMat = new THREE.PointsMaterial({
-    color: 0x526d59,
-    size: isLowPower ? 0.055 : 0.048,
+    color: 0xd6c5a7,
+    size: isLowPower ? 0.055 : 0.045,
     transparent: true,
-    opacity: 0.28
+    opacity: 0.42
   });
   const particles = new THREE.Points(particleGeo, particleMat);
-  group.add(particles);
+  stageGroup.add(particles);
 
   function resize() {
     const parent = canvas.parentElement;
     if (!parent) return;
     const width = parent.clientWidth || window.innerWidth;
-    const height = parent.clientHeight || 560;
+    const height = parent.clientHeight || 620;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
@@ -143,7 +141,7 @@ export async function initHeroThreeScene(canvas) {
 
   const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
   const onPointerMove = (e) => {
-    if (reducedMotion) return;
+    if (reducedMotion || isLowPower) return;
     pointer.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
     pointer.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
   };
@@ -162,7 +160,7 @@ export async function initHeroThreeScene(canvas) {
         rafId = requestAnimationFrame(renderFrame);
       }
     },
-    { threshold: 0.05 }
+    { threshold: 0.04 }
   );
   observer.observe(canvas);
 
@@ -178,22 +176,23 @@ export async function initHeroThreeScene(canvas) {
     rafId = null;
     if (!isVisible || document.hidden) return;
 
-    const elapsed = clock.getElapsedTime();
-    pointer.x += (pointer.targetX - pointer.x) * 0.045;
-    pointer.y += (pointer.targetY - pointer.y) * 0.045;
+    const t = clock.getElapsedTime();
+    pointer.x += (pointer.targetX - pointer.x) * 0.05;
+    pointer.y += (pointer.targetY - pointer.y) * 0.05;
 
-    const scrollFactor = Math.min(window.scrollY / 900, 1);
+    const scrollProgress = Math.min(window.scrollY / 900, 1);
 
-    group.rotation.y = pointer.x * 0.14;
-    group.rotation.x = -pointer.y * 0.09 + scrollFactor * 0.14;
-    group.position.y = -scrollFactor * 0.7;
+    stageGroup.rotation.y = pointer.x * 0.16;
+    stageGroup.rotation.x = -pointer.y * 0.1 + scrollProgress * 0.15;
+    camera.position.z = 11 - scrollProgress * 1.1;
 
-    frameA.position.y = 0.3 + Math.sin(elapsed * 0.7) * 0.14;
-    frameB.position.y = -0.7 + Math.cos(elapsed * 0.6) * 0.12;
-    ring.rotation.z = 0.2 + elapsed * 0.08;
-    orb.rotation.y = elapsed * 0.18;
-    orb.position.y = 2.35 + Math.sin(elapsed * 0.85) * 0.16;
-    particles.rotation.y = elapsed * 0.025;
+    panelA.position.y = 0.25 + Math.sin(t * 0.65) * 0.15;
+    panelB.position.y = -0.75 + Math.cos(t * 0.55) * 0.12;
+    copperRing.rotation.z = 0.15 + t * 0.09;
+    copperRing.rotation.y = 0.45 + Math.sin(t * 0.4) * 0.12;
+    leftPrism.rotation.x = t * 0.14;
+    leftPrism.rotation.y = t * 0.2;
+    particles.rotation.y = t * 0.025;
 
     renderer.render(scene, camera);
     if (!reducedMotion) {
@@ -201,7 +200,6 @@ export async function initHeroThreeScene(canvas) {
     }
   }
 
-  // Initial render
   renderer.render(scene, camera);
   if (!reducedMotion) {
     rafId = requestAnimationFrame(renderFrame);
