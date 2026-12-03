@@ -49,7 +49,7 @@ export function getBaselinePortfolioData() {
       bio: '',
       creative_philosophy: '',
       working_approach: '',
-      profile_image_url: './assets/images/sakib-profile.jpg',
+      profile_image_url: './assets/images/sakib-profile-cutout.png',
       cv_url: '',
       email: '',
       phone: '',

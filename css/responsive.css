@@ -9,11 +9,11 @@
     grid-column: span 2;
   }
   .hero__floating-tag {
-    right: -0.6rem;
+    right: -0.5rem;
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1024px) {
   .nav-links,
   .nav-actions .btn {
     display: none;
@@ -21,6 +21,9 @@
   .nav-toggle {
     display: grid;
   }
+}
+
+@media (max-width: 960px) {
   .hero {
     min-height: auto;
   }
@@ -31,21 +34,24 @@
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  .results-panel {
+    position: static;
+  }
   .hero__visual {
     order: -1;
     margin-bottom: 0.75rem;
   }
   .portrait-stage {
-    width: min(100%, 330px);
+    width: min(86vw, 340px);
   }
   .about-backdrop-panel {
-    left: -0.65rem;
-    right: 0.75rem;
-    bottom: -0.75rem;
+    left: -0.6rem;
+    right: 0.7rem;
+    bottom: -0.7rem;
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 740px) {
   .skills-list,
   .projects-grid,
   .about-pillars,
@@ -63,13 +69,13 @@
   .hero__floating-tag {
     right: 0.75rem;
     bottom: 0.75rem;
-    padding: 0.6rem 0.9rem;
+    padding: 0.58rem 0.9rem;
   }
   .hero__actions {
     width: 100%;
   }
   .hero__actions .btn {
-    flex: 1 1 auto;
+    flex: 1 1 100%;
   }
   .footer-bar {
     flex-direction: column;
@@ -82,10 +88,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .portrait-stage__layer--back {
-    inset: -10px -10px 14px 12px;
+    inset: -10px -8px 14px 10px;
   }
   .portrait-stage__layer--copper {
-    left: -10px;
-    bottom: -12px;
+    left: -8px;
+    bottom: -10px;
   }
 }

@@ -33,7 +33,7 @@ SELECT
   'Let''s Work Together',
   'Dream Create Grow',
   'Designing With Purpose & Precision',
-  './assets/images/sakib-profile.jpg',
+  './assets/images/sakib-profile-cutout.png',
   'Have a project in mind or want to collaborate? Feel free to reach out—I''d love to hear from you.',
   'Available for select projects',
   true

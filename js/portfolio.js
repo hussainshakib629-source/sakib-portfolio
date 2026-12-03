@@ -5,7 +5,7 @@
 import { DEFAULT_SECTION_VISIBILITY } from './config.js';
 import { escapeHtml, getIconSvg, sanitizeUrl } from './utils.js';
 
-const DEFAULT_PORTRAIT = './assets/images/sakib-profile.jpg';
+const DEFAULT_PORTRAIT = './assets/images/sakib-profile-cutout.png';
 
 export function applySeoAndBrand(data) {
   const { settings, profile } = data;
@@ -320,12 +320,9 @@ export function renderSkills(skills = []) {
                 <span class="skill-item__icon">${getIconSvg(skill.icon || 'sparkles', 16)}</span>
                 <span class="skill-item__name">${escapeHtml(skill.name)}</span>
               </div>
-              ${
-                hasPct
-                  ? `<span class="skill-item__pct">${pct}%</span>`
-                  : `<span class="skill-item__pct--unset">${escapeHtml(skill.category || 'Core')}</span>`
-              }
+              ${hasPct ? `<span class="skill-item__pct">${pct}%</span>` : ''}
             </div>
+            ${skill.category ? `<span class="skill-item__cat">${escapeHtml(skill.category)}</span>` : ''}
             ${skill.description ? `<p class="skill-item__desc">${escapeHtml(skill.description)}</p>` : ''}
             ${
               hasPct
