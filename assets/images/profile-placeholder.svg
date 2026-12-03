@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="420" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7EFE5"/>
+      <stop offset="100%" stop-color="#D4E1D4"/>
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="210" y1="260" x2="210" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E3C33"/>
+      <stop offset="100%" stop-color="#1E2822"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="500" fill="url(#bgGrad)"/>
+  <circle cx="210" cy="190" r="145" fill="#EFF3EC" opacity="0.55"/>
+  <!-- Editorial minimalist silhouette (neutral placeholder until owner uploads actual photo via Admin) -->
+  <path d="M126 500V385C126 336 164 302 210 302C256 302 294 336 294 385V500H126Z" fill="url(#suitGrad)"/>
+  <path d="M180 305L210 375L240 305C229 302 191 302 180 305Z" fill="#F8FAF6"/>
+  <path d="M190 282C190 296 198 308 210 308C222 308 230 296 230 282V258H190V282Z" fill="#25322A"/>
+  <ellipse cx="210" cy="198" rx="54" ry="66" fill="#25322A"/>
+  <path d="M158 188C154 146 182 120 214 122C247 124 268 150 262 188C254 162 232 150 210 150C188 150 166 162 158 188Z" fill="#1A241E"/>
+  <rect x="66" y="428" width="288" height="44" rx="22" fill="#F8FAF6" fill-opacity="0.92" stroke="#DCE8DC"/>
+  <text x="210" y="455" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#526D59">Upload Owner Portrait in Admin</text>
+</svg>

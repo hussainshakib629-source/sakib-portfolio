@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Login — SAKIB Portfolio CMS</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+  <main class="auth-shell">
+    <section class="auth-card" aria-labelledby="login-title">
+      <div class="auth-card__brand">
+        <span class="brand-logo__mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="auth-card__title" id="login-title">SAKIB Admin CMS</h1>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">Private Single-Administrator Sign In</p>
+        </div>
+      </div>
+
+      <div id="config-warning" class="alert alert--error" hidden>
+        Supabase is not configured yet. Add your Project URL and Publishable Key in <code>js/config.js</code> (or <code>js/env.local.js</code>) and run the SQL scripts in <code>supabase/</code>.
+      </div>
+
+      <div id="auth-feedback" class="alert" hidden></div>
+
+      <form class="form-grid" id="login-form">
+        <div class="form-field">
+          <label class="form-label" for="admin-email">Administrator Email</label>
+          <input class="form-input" id="admin-email" name="email" type="email" required autocomplete="username" placeholder="admin@example.com">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="admin-password">Password</label>
+          <input class="form-input" id="admin-password" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
+        </div>
+
+        <button class="btn btn--primary" id="login-btn" type="submit" style="width:100%;">Sign In to Dashboard</button>
+      </form>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:0.84rem;">
+        <button class="btn btn--ghost btn--sm" id="forgot-btn" type="button">Reset Password</button>
+        <a class="btn btn--ghost btn--sm" href="../index.html">← Back to Portfolio</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/env.local.js" onerror="void 0"></script>
+  <script type="module">
+    import { APP_CONFIG, isSupabaseConfigured } from '../js/config.js';
+    import { getSupabase } from '../js/supabase.js';
+    import { sendPasswordReset, signInAdmin, verifyAdminAuthorization } from '../js/auth.js';
+
+    const configWarn = document.getElementById('config-warning');
+    const feedback = document.getElementById('auth-feedback');
+    const form = document.getElementById('login-form');
+    const loginBtn = document.getElementById('login-btn');
+    const forgotBtn = document.getElementById('forgot-btn');
+
+    function showMessage(msg, isError = true) {
+      feedback.hidden = false;
+      feedback.className = `alert ${isError ? 'alert--error' : 'alert--success'}`;
+      feedback.textContent = msg;
+    }
+
+    async function init() {
+      if (!isSupabaseConfigured()) {
+        configWarn.hidden = false;
+        loginBtn.disabled = true;
+        forgotBtn.disabled = true;
+        return;
+      }
+      const supabase = await getSupabase();
+      const auth = await verifyAdminAuthorization(supabase);
+      if (auth.isAdmin) {
+        window.location.replace(APP_CONFIG.ADMIN_DASHBOARD_PATH);
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      feedback.hidden = true;
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Verifying...';
+      try {
+        await signInAdmin(form.email.value.trim(), form.password.value);
+        window.location.replace(APP_CONFIG.ADMIN_DASHBOARD_PATH);
+      } catch (err) {
+        showMessage(err.message || 'Sign in failed.');
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Sign In to Dashboard';
+      }
+    });
+
+    forgotBtn.addEventListener('click', async () => {
+      const email = form.email.value.trim();
+      if (!email) {
+        showMessage('Enter your administrator email above first, then click Reset Password.');
+        return;
+      }
+      try {
+        await sendPasswordReset(email);
+        showMessage('Password reset instructions sent to your email.', false);
+      } catch (err) {
+        showMessage(err.message || 'Could not send reset email.');
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

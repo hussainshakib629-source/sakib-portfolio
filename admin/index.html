@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard — SAKIB Portfolio CMS</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+  <div id="auth-gate" class="auth-shell">
+    <div class="auth-card" style="text-align:center;">
+      <p style="font-weight:600;">Verifying administrator session...</p>
+    </div>
+  </div>
+
+  <div class="admin-layout" id="admin-shell" hidden>
+    <div class="admin-sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin Navigation">
+      <div class="admin-sidebar__header">
+        <a class="brand-logo" href="../index.html" target="_blank" rel="noopener noreferrer" style="font-size:1.1rem;">
+          <span class="brand-logo__mark" style="width:30px;height:30px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75"/>
+            </svg>
+          </span>
+          <span>SAKIB CMS</span>
+        </a>
+        <button class="icon-btn admin-close-btn" id="close-sidebar-btn" type="button" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <nav class="admin-nav" id="admin-nav"></nav>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar__left">
+          <button class="admin-mobile-btn" id="open-sidebar-btn" type="button" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 id="admin-page-title" style="font-family:var(--font-display);font-size:1.15rem;font-weight:800;">Dashboard Overview</h1>
+            <p id="admin-user-email" style="font-size:0.78rem;color:var(--text-secondary);"></p>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+          <a class="btn btn--outline btn--sm" href="../index.html" target="_blank" rel="noopener noreferrer">View Live Site</a>
+          <button class="btn btn--primary btn--sm" id="logout-btn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <main class="admin-content" id="admin-content"></main>
+    </div>
+  </div>
+
+  <script src="../js/env.local.js" onerror="void 0"></script>
+  <script type="module" src="./dashboard.js"></script>
+</body>
+</html>

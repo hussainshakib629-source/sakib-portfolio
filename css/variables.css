@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Design Tokens — Sage Green & Ivory Editorial System
+   Dynamic theme overrides from Supabase `site_settings.theme_config` update these.
+   ========================================================================== */
+:root {
+  /* Core Palette */
+  --bg-primary: #F8FAF6;
+  --bg-secondary: #EFF3EC;
+  --soft-sage: #DCE8DC;
+  --primary-sage: #91AA91;
+  --deep-sage: #526D59;
+  --text-dark: #26352C;
+  --text-secondary: #6F7B70;
+  --surface-white: #FFFFFF;
+  --border-color: #E3E9E1;
+
+  /* Interactive & Semantic */
+  --btn-primary-bg: #526D59;
+  --btn-primary-hover: #425A48;
+  --btn-primary-text: #FFFFFF;
+  --danger: #B84A4A;
+  --danger-bg: #FCEEEE;
+  --warning: #9C7125;
+  --warning-bg: #FDF5E6;
+  --success: #3E6B4C;
+  --success-bg: #E9F3EC;
+
+  /* Typography */
+  --font-display: 'Manrope', 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-script: 'Caveat', cursive, Georgia, serif;
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --nav-height: 76px;
+  --section-py: clamp(4.25rem, 7vw, 6.75rem);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(38, 53, 44, 0.04);
+  --shadow-sm: 0 6px 20px rgba(38, 53, 44, 0.05);
+  --shadow-md: 0 14px 34px rgba(38, 53, 44, 0.08);
+  --shadow-lg: 0 24px 56px rgba(38, 53, 44, 0.11);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-base: 300ms var(--ease-out);
+  --transition-slow: 520ms var(--ease-out);
+}

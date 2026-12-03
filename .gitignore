@@ -1,0 +1,22 @@
+# Environment & local secrets
+.env
+.env.local
+js/env.local.js
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Dependencies & logs
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+*.log
+
+# Build / temp artifacts
+dist/
+tmp/
