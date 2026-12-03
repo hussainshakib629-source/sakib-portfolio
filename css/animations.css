@@ -21,13 +21,13 @@
 
 .reveal-up {
   opacity: 0;
-  transform: translateY(24px);
+  transform: perspective(1000px) translateY(28px) rotateX(6deg);
   transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
 }
 
 .reveal-up.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: perspective(1000px) translateY(0) rotateX(0deg);
 }
 
 .float-gentle {

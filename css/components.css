@@ -121,22 +121,22 @@
 /* Dimensional 3D Service Card (Dark Teal on Forest Teal) */
 .service-card {
   position: relative;
-  background: linear-gradient(165deg, rgba(23, 59, 58, 0.96) 0%, rgba(15, 42, 41, 0.98) 100%);
+  background: linear-gradient(165deg, rgba(23, 59, 58, 0.98) 0%, rgba(15, 42, 41, 0.98) 100%);
   color: var(--warm-ivory);
-  border: 1px solid rgba(214, 197, 167, 0.22);
+  border: 1px solid rgba(214, 197, 167, 0.28);
   border-radius: var(--radius-md);
   padding: 1.65rem;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  box-shadow: 0 18px 36px rgba(9, 24, 24, 0.34);
+  box-shadow: 0 6px 0 rgba(9, 24, 24, 0.55), 0 22px 42px rgba(9, 24, 24, 0.38);
   transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
   transform-style: preserve-3d;
 }
 
 .service-card:hover {
   border-color: var(--warm-copper);
-  box-shadow: 0 24px 48px rgba(9, 24, 24, 0.48);
+  box-shadow: 0 9px 0 rgba(9, 24, 24, 0.6), 0 28px 54px rgba(9, 24, 24, 0.5);
 }
 
 .service-card__num {
@@ -258,25 +258,26 @@
   font-weight: 500;
 }
 
-/* Dimensional Skill Card */
+/* Dimensional 3D Skill Card */
 .skill-item {
   min-width: 0;
   overflow: hidden;
   background: var(--surface-white);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 1.05rem 1.15rem;
-  box-shadow: var(--shadow-xs);
+  padding: 1.1rem 1.2rem;
+  box-shadow: 0 4px 0 rgba(23, 59, 58, 0.1), 0 12px 26px rgba(23, 59, 58, 0.08);
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  transform-style: preserve-3d;
   transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .skill-item:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--warm-copper);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 7px 0 rgba(184, 141, 99, 0.24), 0 20px 36px rgba(23, 59, 58, 0.14);
 }
 
 .skill-item__head {
@@ -304,6 +305,7 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  transform: translateZ(16px);
 }
 
 .skill-item__name {
@@ -364,18 +366,18 @@
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #17201E;
-  border: 1px solid rgba(214, 197, 167, 0.2);
+  border: 1px solid rgba(214, 197, 167, 0.24);
   aspect-ratio: 4 / 3;
   cursor: pointer;
-  box-shadow: 0 20px 44px rgba(8, 16, 15, 0.4);
+  box-shadow: 0 6px 0 rgba(10, 18, 17, 0.7), 0 24px 48px rgba(8, 16, 15, 0.46);
   transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
   transform-style: preserve-3d;
 }
 
 .project-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   border-color: var(--warm-copper);
-  box-shadow: 0 28px 60px rgba(8, 16, 15, 0.56);
+  box-shadow: 0 9px 0 rgba(184, 141, 99, 0.3), 0 30px 62px rgba(8, 16, 15, 0.6);
 }
 
 .project-card__img {
@@ -461,13 +463,14 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 1.35rem 1.45rem;
-  box-shadow: var(--shadow-xs);
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  box-shadow: 0 4px 0 rgba(23, 59, 58, 0.09), 0 12px 24px rgba(23, 59, 58, 0.08);
+  transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .timeline-card:hover {
   border-color: var(--warm-copper);
-  transform: translateX(3px);
+  transform: translateX(4px) translateY(-2px);
+  box-shadow: 0 6px 0 rgba(184, 141, 99, 0.22), 0 18px 32px rgba(23, 59, 58, 0.12);
 }
 
 .timeline-card::before {
@@ -526,14 +529,15 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-xs);
+  box-shadow: 0 4px 0 rgba(23, 59, 58, 0.1), 0 14px 28px rgba(23, 59, 58, 0.09);
+  transform-style: preserve-3d;
   transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
 .certificate-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   border-color: var(--warm-copper);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 7px 0 rgba(184, 141, 99, 0.24), 0 22px 42px rgba(23, 59, 58, 0.15);
 }
 
 .certificate-card__img-wrap {

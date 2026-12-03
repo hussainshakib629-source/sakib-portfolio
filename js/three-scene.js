@@ -86,28 +86,55 @@ export async function initHeroThreeScene(canvas) {
   panelB.rotation.set(-0.06, -0.22, 0.08);
   stageGroup.add(panelB);
 
-  // 2. Sculpted Warm Copper Architectural Ring & Wireframe Accent
+  // 2. Sculpted Warm Copper Architectural Dual Rings & 3D Geometric Accents
   const copperRingMat = new THREE.MeshStandardMaterial({
     color: 0xb88d63,
     transparent: true,
-    opacity: 0.42,
-    roughness: 0.28,
-    metalness: 0.65
+    opacity: 0.48,
+    roughness: 0.24,
+    metalness: 0.72
   });
-  const copperRing = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.028, 16, 72), copperRingMat);
-  copperRing.position.set(2.8, 0.1, -3.2);
+  const copperRing = new THREE.Mesh(new THREE.TorusGeometry(2.25, 0.032, 16, 72), copperRingMat);
+  copperRing.position.set(2.85, 0.1, -3.1);
   copperRing.rotation.set(0.6, 0.45, 0.15);
   stageGroup.add(copperRing);
+
+  const innerRing = new THREE.Mesh(
+    new THREE.TorusGeometry(1.55, 0.02, 14, 64),
+    new THREE.MeshStandardMaterial({
+      color: 0xd6c5a7,
+      transparent: true,
+      opacity: 0.34,
+      roughness: 0.3,
+      metalness: 0.6
+    })
+  );
+  innerRing.position.set(2.85, 0.1, -2.5);
+  innerRing.rotation.set(-0.4, 0.65, 0.2);
+  stageGroup.add(innerRing);
 
   const leftPrismMat = new THREE.MeshStandardMaterial({
     color: 0xd6c5a7,
     wireframe: true,
     transparent: true,
-    opacity: 0.16
+    opacity: 0.2
   });
-  const leftPrism = new THREE.Mesh(new THREE.OctahedronGeometry(1.15, 0), leftPrismMat);
+  const leftPrism = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, 0), leftPrismMat);
   leftPrism.position.set(-4.1, 1.85, -2.8);
   stageGroup.add(leftPrism);
+
+  const floatingCube = new THREE.Mesh(
+    new THREE.BoxGeometry(0.95, 0.95, 0.95),
+    new THREE.MeshPhysicalMaterial({
+      color: 0x47736c,
+      transparent: true,
+      opacity: 0.32,
+      roughness: 0.25,
+      metalness: 0.25
+    })
+  );
+  floatingCube.position.set(-3.2, -1.75, -2.4);
+  stageGroup.add(floatingCube);
 
   // 3. Subtle Champagne Bokeh Dust Particles
   const particleCount = isLowPower ? 32 : 68;
@@ -190,8 +217,13 @@ export async function initHeroThreeScene(canvas) {
     panelB.position.y = -0.75 + Math.cos(t * 0.55) * 0.12;
     copperRing.rotation.z = 0.15 + t * 0.09;
     copperRing.rotation.y = 0.45 + Math.sin(t * 0.4) * 0.12;
+    innerRing.rotation.z = -t * 0.11;
+    innerRing.rotation.x = -0.4 + Math.cos(t * 0.45) * 0.12;
     leftPrism.rotation.x = t * 0.14;
     leftPrism.rotation.y = t * 0.2;
+    floatingCube.rotation.x = t * 0.16;
+    floatingCube.rotation.y = -t * 0.18;
+    floatingCube.position.y = -1.75 + Math.sin(t * 0.7) * 0.18;
     particles.rotation.y = t * 0.025;
 
     renderer.render(scene, camera);

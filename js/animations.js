@@ -92,11 +92,15 @@ export function initAnimationsAnd3DTilt() {
   );
   skillFills.forEach((el) => skillObs.observe(el));
 
-  // Desktop 3D Perspective Pointer Tilt
+  // Desktop 3D Perspective Pointer Tilt across Hero, About, Services, Skills, Projects & Certificates
   if (!isTouchOnly) {
-    bind3DTilt('.portrait-stage', 8);
-    bind3DTilt('.service-card', 5);
-    bind3DTilt('.project-card', 4);
+    bind3DTilt('.portrait-stage', 9);
+    bind3DTilt('.about-sculpt-stage', 8);
+    bind3DTilt('.service-card', 6);
+    bind3DTilt('.skill-item', 5);
+    bind3DTilt('.project-card', 5);
+    bind3DTilt('.certificate-card', 5);
+    bind3DTilt('.contact-form-card', 3);
   }
 }
 
