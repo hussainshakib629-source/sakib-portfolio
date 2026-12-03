@@ -49,7 +49,57 @@ export function applySectionVisibility(visibility = {}) {
   });
 }
 
-export function renderNavigation(items = []) {
+export function openContactChoiceModal(profile = {}) {
+  const rawWa = profile?.whatsapp || profile?.phone || '+8801882896989';
+  const waDigits = String(rawWa).replace(/[^\d]/g, '') || '8801882896989';
+  const waUrl = `https://wa.me/${waDigits}`;
+
+  const backdrop = document.createElement('div');
+  backdrop.className = 'modal-backdrop';
+  backdrop.innerHTML = `
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="contact-choice-title" style="max-width:460px;">
+      <button type="button" class="modal-close" aria-label="Close">${getIconSvg('x', 18)}</button>
+      <span class="eyebrow" style="margin-bottom:0.45rem;">Quick Connect</span>
+      <h2 id="contact-choice-title" style="font-family:var(--font-display);font-size:1.45rem;font-weight:800;margin-bottom:0.4rem;">How would you like to reach me?</h2>
+      <p style="font-size:0.92rem;color:var(--text-secondary);margin-bottom:1.35rem;">Choose the contact form on this page or message me directly on WhatsApp.</p>
+
+      <div style="display:grid;gap:0.85rem;">
+        <button type="button" class="btn btn--primary" id="choice-contact-form" style="width:100%;justify-content:space-between;">
+          <span>Contact Me (Send Message)</span>
+          ${getIconSvg('mail', 18)}
+        </button>
+        <a class="btn btn--outline" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" style="width:100%;justify-content:space-between;border-color:var(--deep-teal);color:var(--deep-teal);">
+          <span>Contact on WhatsApp (${escapeHtml(rawWa)})</span>
+          ${getIconSvg('message-circle', 18)}
+        </a>
+      </div>
+    </div>
+  `;
+
+  const close = () => backdrop.remove();
+  backdrop.querySelector('.modal-close').addEventListener('click', close);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) close();
+  });
+  backdrop.querySelector('#choice-contact-form').addEventListener('click', () => {
+    close();
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('cf-name')?.focus(), 450);
+    }
+  });
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Escape') close();
+    },
+    { once: true }
+  );
+  document.body.appendChild(backdrop);
+}
+
+export function renderNavigation(items = [], profile = {}) {
   const navList = document.getElementById('nav-links');
   const navCtaWrap = document.getElementById('nav-cta-wrap');
   const mobileDrawer = document.getElementById('mobile-drawer');
@@ -66,18 +116,14 @@ export function renderNavigation(items = []) {
     .join('');
 
   if (navCtaWrap) {
-    navCtaWrap.innerHTML = ctaItem
-      ? `<a class="btn btn--primary btn--sm" href="${escapeHtml(sanitizeUrl(ctaItem.href) || '#contact')}">${escapeHtml(ctaItem.label)} ${getIconSvg('send', 15)}</a>`
-      : '';
+    const label = ctaItem?.label || 'Contact Me';
+    navCtaWrap.innerHTML = `<button type="button" class="btn btn--primary btn--sm" id="nav-contact-trigger">${escapeHtml(label)} ${getIconSvg('send', 15)}</button>`;
+    navCtaWrap.querySelector('#nav-contact-trigger')?.addEventListener('click', () => openContactChoiceModal(profile));
   }
 
-  mobileDrawer.innerHTML =
-    regularItems
-      .map((item) => `<a class="nav-link" href="${escapeHtml(sanitizeUrl(item.href) || '#home')}">${escapeHtml(item.label)}</a>`)
-      .join('') +
-    (ctaItem
-      ? `<a class="btn btn--primary" style="margin-top:0.85rem;" href="${escapeHtml(sanitizeUrl(ctaItem.href) || '#contact')}">${escapeHtml(ctaItem.label)} ${getIconSvg('send', 16)}</a>`
-      : '');
+  mobileDrawer.innerHTML = regularItems
+    .map((item) => `<a class="nav-link" href="${escapeHtml(sanitizeUrl(item.href) || '#home')}">${escapeHtml(item.label)}</a>`)
+    .join('');
 }
 
 export function renderHero(profile) {
@@ -655,7 +701,7 @@ export function renderContact(profile, socialLinks = []) {
     }
     infoListEl.innerHTML = items.length
       ? items.join('')
-      : `<p style="font-size:0.92rem;color:rgba(240,237,228,0.75);">Direct contact details can be updated anytime in the Admin Dashboard.</p>`;
+      : `<p style="font-size:0.92rem;color:var(--text-secondary);">Direct contact details can be updated anytime in the Admin Dashboard.</p>`;
   }
 
   if (socialRowEl) {

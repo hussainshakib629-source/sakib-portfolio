@@ -48,7 +48,7 @@ async function bootstrap() {
   applySeoAndBrand(data);
   applySectionVisibility(data.settings?.section_visibility);
 
-  renderNavigation(data.navigation);
+  renderNavigation(data.navigation, data.profile);
   renderHero(data.profile);
   renderAbout(data.profile);
   renderServices(data.services);

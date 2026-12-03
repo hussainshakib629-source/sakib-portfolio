@@ -20,8 +20,7 @@
 }
 
 @media (max-width: 1024px) {
-  .nav-links,
-  .nav-actions .btn {
+  .nav-links {
     display: none;
   }
   .nav-toggle {
@@ -45,11 +44,27 @@
   }
   .portrait-stage,
   .about-sculpt-stage {
-    width: min(86vw, 340px);
+    width: min(82vw, 330px);
   }
 }
 
 @media (max-width: 680px) {
+  .brand-logo {
+    max-width: 135px;
+    font-size: 0.96rem;
+    gap: 0.45rem;
+  }
+  .brand-logo__mark {
+    width: 30px;
+    height: 30px;
+  }
+  .nav-actions {
+    gap: 0.45rem;
+  }
+  #nav-cta-wrap .btn {
+    padding: 0.48rem 0.82rem;
+    font-size: 0.78rem;
+  }
   .skills-list,
   .projects-grid,
   .about-pillars,

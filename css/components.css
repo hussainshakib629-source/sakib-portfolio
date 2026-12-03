@@ -613,12 +613,12 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: rgba(214, 197, 167, 0.12);
-  border: 1px solid rgba(214, 197, 167, 0.35);
-  color: var(--champagne);
+  background: rgba(23, 59, 58, 0.08);
+  border: 1px solid var(--border-color);
+  color: var(--deep-teal);
   display: grid;
   place-items: center;
-  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .social-btn:hover {

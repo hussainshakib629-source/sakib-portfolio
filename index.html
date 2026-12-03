@@ -101,10 +101,10 @@
         </div>
 
         <div class="hero__visual">
-          <div class="portrait-stage portrait-stage--sculpted">
+          <div class="portrait-stage">
             <div class="portrait-halo portrait-halo--glow" aria-hidden="true"></div>
             <div class="portrait-halo portrait-halo--ring" aria-hidden="true"></div>
-            <div class="portrait-figure">
+            <div class="portrait-circle-mask">
               <img id="hero-portrait" src="./assets/images/sakib-profile-cutout.png" alt="Mohammad Shahadat Hossen Sakib portrait" width="460" height="460">
             </div>
             <div class="hero__floating-tag float-gentle" id="hero-tagline" aria-hidden="true">
@@ -122,9 +122,8 @@
         <div class="about-editorial">
           <div class="about-media reveal-up">
             <div class="about-sculpt-stage">
-              <div class="about-sculpt-glow" aria-hidden="true"></div>
-              <div class="about-sculpt-ring" aria-hidden="true"></div>
-              <div class="about-photo-figure">
+              <div class="about-sculpt-ring-outer" aria-hidden="true"></div>
+              <div class="about-circle-mask">
                 <img id="about-photo" src="./assets/images/sakib-profile-cutout.png" alt="Mohammad Shahadat Hossen Sakib" loading="lazy">
               </div>
             </div>
@@ -249,22 +248,24 @@
       </div>
     </section>
 
-    <!-- SECTION 11: CINEMATIC CONTACT (Deep Teal #173B3A) -->
-    <section class="section section--teal" id="contact" data-section="contact">
+    <!-- SECTION 11: CONTACT (Matches Core Skills Warm Ivory Card Aesthetic) -->
+    <section class="section section--ivory" id="contact" data-section="contact">
       <div class="container">
-        <div class="contact-grid">
-          <div class="reveal-up">
-            <span class="section-index" aria-hidden="true">08</span>
-            <span class="eyebrow">Start A Conversation</span>
-            <h2 class="section-title" style="margin-top:0.45rem;">Let's Create Something <span class="accent-serif">Memorable</span></h2>
-            <p class="section-subtitle" id="contact-intro" style="margin-top:0.75rem;">
-              Have a project in mind or want to collaborate? Feel free to reach out—I'd love to hear from you.
-            </p>
+        <div class="section-header reveal-up">
+          <span class="section-index" aria-hidden="true">08</span>
+          <span class="eyebrow">Start A Conversation</span>
+          <h2 class="section-title">Let's Create Something <span class="accent-serif">Memorable</span></h2>
+          <p class="section-subtitle" id="contact-intro">
+            Have a project in mind or want to collaborate? Feel free to reach out—I'd love to hear from you.
+          </p>
+        </div>
 
+        <div class="contact-grid">
+          <div class="contact-left-panel reveal-up">
             <div class="contact-info-list" id="contact-info-list"></div>
 
-            <div>
-              <strong style="font-size:0.84rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--champagne);">Connect Online</strong>
+            <div class="skill-item" style="margin-top:1rem;">
+              <strong style="font-size:0.84rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--deep-teal);">Connect Online</strong>
               <div class="social-row" id="contact-social-row"></div>
             </div>
           </div>

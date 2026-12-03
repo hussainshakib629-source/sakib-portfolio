@@ -46,8 +46,8 @@ export function initAnimationsAnd3DTilt() {
 
       // Subtle Scroll Parallax on About portrait
       if (window.innerWidth >= 920) {
-        gsap.to('.about-photo-figure', {
-          y: -16,
+        gsap.to('.about-circle-mask', {
+          y: -14,
           ease: 'none',
           scrollTrigger: {
             trigger: '#about',
