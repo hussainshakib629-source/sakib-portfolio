@@ -305,13 +305,14 @@ export function renderSkills(skills = []) {
   const drawList = () => {
     const filtered = activeCategory === 'All' ? skills : skills.filter((s) => s.category === activeCategory);
     listEl.innerHTML = filtered
-      .map((skill) => {
+      .map((skill, idx) => {
         const hasPct =
           skill.percentage !== null &&
           skill.percentage !== undefined &&
           skill.percentage !== '' &&
           !Number.isNaN(Number(skill.percentage));
         const pct = hasPct ? Math.max(0, Math.min(100, Number(skill.percentage))) : null;
+        const num = String(idx + 1).padStart(2, '0');
 
         return `
           <article class="skill-item">
@@ -320,7 +321,7 @@ export function renderSkills(skills = []) {
                 <span class="skill-item__icon">${getIconSvg(skill.icon || 'sparkles', 16)}</span>
                 <span class="skill-item__name">${escapeHtml(skill.name)}</span>
               </div>
-              ${hasPct ? `<span class="skill-item__pct">${pct}%</span>` : ''}
+              ${hasPct ? `<span class="skill-item__pct">${pct}%</span>` : `<span style="font-family:var(--font-serif);font-style:italic;font-weight:700;color:rgba(184,141,99,0.55);font-size:1.05rem;">${num}</span>`}
             </div>
             ${skill.category ? `<span class="skill-item__cat">${escapeHtml(skill.category)}</span>` : ''}
             ${skill.description ? `<p class="skill-item__desc">${escapeHtml(skill.description)}</p>` : ''}

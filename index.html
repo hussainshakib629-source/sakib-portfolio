@@ -101,11 +101,11 @@
         </div>
 
         <div class="hero__visual">
-          <div class="portrait-stage">
-            <div class="portrait-stage__layer portrait-stage__layer--back" aria-hidden="true"></div>
-            <div class="portrait-stage__layer portrait-stage__layer--copper" aria-hidden="true"></div>
-            <div class="portrait-card">
-              <img id="hero-portrait" src="./assets/images/sakib-profile-cutout.png" alt="Mohammad Shahadat Hossen Sakib portrait" width="420" height="500">
+          <div class="portrait-stage portrait-stage--sculpted">
+            <div class="portrait-halo portrait-halo--glow" aria-hidden="true"></div>
+            <div class="portrait-halo portrait-halo--ring" aria-hidden="true"></div>
+            <div class="portrait-figure">
+              <img id="hero-portrait" src="./assets/images/sakib-profile-cutout.png" alt="Mohammad Shahadat Hossen Sakib portrait" width="460" height="460">
             </div>
             <div class="hero__floating-tag float-gentle" id="hero-tagline" aria-hidden="true">
               <span>Creative Ethos</span>
@@ -121,9 +121,12 @@
       <div class="container">
         <div class="about-editorial">
           <div class="about-media reveal-up">
-            <div class="about-backdrop-panel" aria-hidden="true"></div>
-            <div class="about-photo-frame">
-              <img id="about-photo" src="./assets/images/sakib-profile-cutout.png" alt="Mohammad Shahadat Hossen Sakib" loading="lazy">
+            <div class="about-sculpt-stage">
+              <div class="about-sculpt-glow" aria-hidden="true"></div>
+              <div class="about-sculpt-ring" aria-hidden="true"></div>
+              <div class="about-photo-figure">
+                <img id="about-photo" src="./assets/images/sakib-profile-cutout.png" alt="Mohammad Shahadat Hossen Sakib" loading="lazy">
+              </div>
             </div>
           </div>
 
@@ -156,26 +159,30 @@
       </div>
     </section>
 
-    <!-- SECTION 05: RESULTS & CORE SKILLS SPLIT (Warm Ivory + Deep Teal Panel) -->
+    <!-- SECTION 05: CORE SKILLS (3x3 Symmetric Bento Grid) & VERIFIED RESULTS -->
     <section class="section section--ivory" id="skills" data-section="skills">
-      <div class="container results-skills-grid">
-        <div class="results-panel reveal-up" id="results" data-section="statistics">
-          <div class="section-header" style="margin-bottom:1.6rem;">
+      <div class="container">
+        <div class="section-header section-header--row reveal-up">
+          <div>
             <span class="section-index" aria-hidden="true">03</span>
-            <span class="eyebrow">Verified Impact</span>
-            <h2 class="section-title">Results That <span class="accent-serif">Speak</span></h2>
+            <span class="eyebrow">Multidisciplinary Craft</span>
+            <h2 class="section-title">Core <span class="accent-serif">Skills</span></h2>
+            <p class="section-subtitle">Nine core creative and technical disciplines tailored for complete digital delivery.</p>
+          </div>
+          <div class="skills-filter" id="skills-filter" style="margin-bottom:0;"></div>
+        </div>
+
+        <div class="skills-list reveal-up" id="skills-list"></div>
+
+        <div class="results-panel reveal-up" id="results" data-section="statistics" style="margin-top:clamp(2.5rem, 5vw, 4rem);">
+          <div class="results-panel__head">
+            <div>
+              <span class="eyebrow">Verified Impact</span>
+              <h2 class="section-title">Results That <span class="accent-serif">Speak</span></h2>
+            </div>
             <p class="section-subtitle">Genuine milestones recorded directly by the creator.</p>
           </div>
           <div class="stats-grid" id="stats-grid"></div>
-        </div>
-
-        <div class="skills-panel reveal-up">
-          <div class="section-header" style="margin-bottom:1.25rem;">
-            <span class="eyebrow">Multidisciplinary Craft</span>
-            <h2 class="section-title">Core <span class="accent-serif">Skills</span></h2>
-          </div>
-          <div class="skills-filter" id="skills-filter"></div>
-          <div class="skills-list" id="skills-list"></div>
         </div>
       </div>
     </section>

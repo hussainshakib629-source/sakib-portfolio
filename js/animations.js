@@ -44,10 +44,10 @@ export function initAnimationsAnd3DTilt() {
         clearProps: 'transform,opacity'
       });
 
-      // Subtle Scroll Parallax on About photo
+      // Subtle Scroll Parallax on About portrait
       if (window.innerWidth >= 920) {
-        gsap.to('.about-photo-frame', {
-          y: -18,
+        gsap.to('.about-photo-figure', {
+          y: -16,
           ease: 'none',
           scrollTrigger: {
             trigger: '#about',

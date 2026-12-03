@@ -2,6 +2,12 @@
    Responsive Breakpoints (Desktop, Tablet, Android 430px, 390px, 360px)
    ========================================================================== */
 @media (max-width: 1080px) {
+  .skills-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -29,29 +35,21 @@
   }
   .hero__grid,
   .about-editorial,
-  .results-skills-grid,
   .career-grid,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .results-panel {
-    position: static;
-  }
   .hero__visual {
     order: -1;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
   }
-  .portrait-stage {
+  .portrait-stage,
+  .about-sculpt-stage {
     width: min(86vw, 340px);
-  }
-  .about-backdrop-panel {
-    left: -0.6rem;
-    right: 0.7rem;
-    bottom: -0.7rem;
   }
 }
 
-@media (max-width: 740px) {
+@media (max-width: 680px) {
   .skills-list,
   .projects-grid,
   .about-pillars,

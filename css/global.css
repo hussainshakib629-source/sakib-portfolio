@@ -459,87 +459,73 @@ body {
   color: rgba(214, 197, 167, 0.85);
 }
 
-/* Dominant 3D Editorial Portrait Stage */
+/* Dominant 3D Free-Standing Sculpted Portrait (Zero Box Outer Frame) */
 .hero__visual {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   perspective: 1400px;
 }
 
 .portrait-stage {
   position: relative;
-  width: min(100%, 400px);
+  width: min(100%, 440px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   transform-style: preserve-3d;
   transition: transform 240ms var(--ease-out);
   will-change: transform;
 }
 
-.portrait-stage__layer {
+.portrait-halo {
   position: absolute;
-  border-radius: var(--radius-lg);
   pointer-events: none;
 }
 
-.portrait-stage__layer--back {
-  inset: -16px -18px 22px 24px;
-  background: linear-gradient(155deg, rgba(40, 86, 83, 0.75) 0%, rgba(23, 59, 58, 0.9) 100%);
-  border: 1px solid rgba(214, 197, 167, 0.25);
-  transform: translateZ(-44px);
+.portrait-halo--glow {
+  inset: 8% 6% 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, rgba(214, 197, 167, 0.28) 0%, rgba(71, 115, 108, 0.34) 48%, transparent 74%);
+  filter: blur(18px);
+  transform: translateZ(-48px);
 }
 
-.portrait-stage__layer--copper {
-  width: 68%;
-  height: 58%;
-  bottom: -22px;
-  left: -24px;
-  background: rgba(184, 141, 99, 0.22);
-  border: 1px solid rgba(184, 141, 99, 0.55);
-  transform: translateZ(-22px);
+.portrait-halo--ring {
+  width: 84%;
+  aspect-ratio: 1;
+  top: 7%;
+  left: 8%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(214, 197, 167, 0.32);
+  box-shadow: inset 0 0 42px rgba(184, 141, 99, 0.14);
+  transform: translateZ(-28px) rotateX(12deg);
 }
 
-.portrait-card {
+.portrait-halo--ring::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(184, 141, 99, 0.42);
+}
+
+.portrait-figure {
   position: relative;
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at 50% 34%, rgba(214, 197, 167, 0.34) 0%, rgba(40, 86, 83, 0.95) 54%, #112C2B 100%);
-  border: 1.5px solid rgba(214, 197, 167, 0.55);
-  box-shadow: 0 32px 72px rgba(7, 20, 20, 0.55), inset 0 0 42px rgba(184, 141, 99, 0.14);
-  overflow: hidden;
-  aspect-ratio: 4 / 4.75;
-  transform: translateZ(24px);
+  width: 100%;
+  transform: translateZ(30px);
   transform-style: preserve-3d;
 }
 
-.portrait-card::before {
-  content: "";
-  position: absolute;
-  inset: 14% 12% auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgba(214, 197, 167, 0.24);
-  background: radial-gradient(circle, rgba(184, 141, 99, 0.18) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.portrait-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(17, 44, 43, 0) 68%, rgba(17, 44, 43, 0.52) 100%);
-  pointer-events: none;
-}
-
-.portrait-card img {
-  position: relative;
-  z-index: 1;
+.portrait-figure img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  filter: drop-shadow(0 18px 28px rgba(7, 18, 18, 0.52));
-  transform: translateZ(28px) scale(1.03);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 40px rgba(7, 18, 18, 0.56));
+  -webkit-mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
 }
 
 .hero__floating-tag {
@@ -585,49 +571,55 @@ body {
 
 .about-media {
   position: relative;
+  display: flex;
+  justify-content: center;
   perspective: 1200px;
 }
 
-.about-backdrop-panel {
+.about-sculpt-stage {
+  position: relative;
+  width: min(100%, 420px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.about-sculpt-glow {
   position: absolute;
-  top: 1.5rem;
-  left: -1.25rem;
-  right: 1.5rem;
-  bottom: -1.5rem;
-  border-radius: var(--radius-lg);
-  background: var(--deep-teal);
+  inset: 10% 8% 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 48%, rgba(40, 86, 83, 0.24) 0%, rgba(23, 59, 58, 0.14) 55%, transparent 78%);
   z-index: 0;
 }
 
-.about-photo-frame {
-  position: relative;
-  z-index: 1;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1.5px solid var(--warm-copper);
-  background: radial-gradient(circle at 50% 32%, rgba(214, 197, 167, 0.32) 0%, #285653 56%, #173B3A 100%);
-  box-shadow: var(--shadow-lg);
-  aspect-ratio: 4 / 4.6;
-  transform: translateZ(14px);
-}
-
-.about-photo-frame::after {
-  content: "";
+.about-sculpt-ring {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(23, 59, 58, 0) 70%, rgba(23, 59, 58, 0.42) 100%);
-  pointer-events: none;
+  width: 82%;
+  aspect-ratio: 1;
+  top: 8%;
+  left: 9%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, rgba(40, 86, 83, 0.92) 0%, #173B3A 100%);
+  border: 1.5px solid rgba(184, 141, 99, 0.55);
+  box-shadow: 0 26px 56px rgba(23, 59, 58, 0.22);
+  z-index: 0;
 }
 
-.about-photo-frame img {
+.about-photo-figure {
   position: relative;
   z-index: 1;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  filter: drop-shadow(0 16px 24px rgba(10, 24, 24, 0.48));
-  transform: scale(1.03);
+  transform: translateZ(18px);
+}
+
+.about-photo-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 28px rgba(23, 59, 58, 0.34));
+  -webkit-mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
 }
 
 .about-content {
@@ -710,24 +702,36 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   SECTION 05: RESULTS & CORE SKILLS SPLIT (Warm Ivory + Deep Teal Block)
+   SECTION 05: CORE SKILLS (3x3 Bento Grid) & FULL-WIDTH RESULTS BANNER
    -------------------------------------------------------------------------- */
-.results-skills-grid {
+.skills-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skills-list {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 5vw, 3.75rem);
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
 }
 
 .results-panel {
-  position: sticky;
-  top: calc(var(--nav-height) + 1.5rem);
-  background: linear-gradient(160deg, var(--deep-teal) 0%, var(--forest-teal) 100%);
+  background: linear-gradient(155deg, var(--deep-teal) 0%, var(--forest-teal) 100%);
   color: var(--warm-ivory);
   border-radius: var(--radius-xl);
-  padding: clamp(1.6rem, 3.2vw, 2.35rem);
+  padding: clamp(1.65rem, 3.5vw, 2.5rem);
   border: 1px solid rgba(214, 197, 167, 0.25);
   box-shadow: var(--shadow-lg);
+}
+
+.results-panel__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .results-panel .section-subtitle {
@@ -736,29 +740,8 @@ body {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
-}
-
-.skills-panel {
-  padding-top: 0.4rem;
-}
-
-.skills-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.35rem;
-}
-
-.skills-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.95rem;
-}
-
-.skills-list .skill-item:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
 }
 
 /* --------------------------------------------------------------------------
