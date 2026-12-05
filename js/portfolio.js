@@ -155,7 +155,7 @@ export function renderHero(profile) {
 
   if (taglineEl) {
     const tag = String(profile.hero_tagline || 'Dream Create Grow').trim();
-    taglineEl.innerHTML = `<span class="hero__identity-dot"></span><div><span>Creative Ethos</span><strong>${escapeHtml(tag)}</strong></div>`;
+    taglineEl.innerHTML = `<span>Creative Ethos</span><strong>${escapeHtml(tag)}</strong>`;
   }
 
   if (actionsEl) {

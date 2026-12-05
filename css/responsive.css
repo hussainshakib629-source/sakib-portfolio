@@ -23,7 +23,7 @@
   .projects-grid .project-card:first-child {
     grid-column: span 2;
   }
-  .hero__identity-card {
+  .hero__floating-tag {
     right: -0.4rem;
   }
 }
@@ -59,9 +59,9 @@
     order: -1;
     margin-bottom: 0.75rem;
   }
-  .arch-stage,
-  .about-arch-stage {
-    width: min(84vw, 350px);
+  .portrait-stage,
+  .about-sculpt-stage {
+    width: min(82vw, 330px);
   }
 }
 
@@ -99,7 +99,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.8rem;
   }
-  .hero__identity-card {
+  .hero__floating-tag {
     right: 0.35rem;
     bottom: 0.65rem;
     padding: 0.56rem 0.85rem;
@@ -120,10 +120,7 @@
   .stats-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .arch-panel--left {
-    left: -3%;
-  }
-  .arch-panel--right {
-    right: -3%;
+  .portrait-halo--rim {
+    inset: -10px;
   }
 }

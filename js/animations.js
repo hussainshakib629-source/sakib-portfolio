@@ -1,5 +1,5 @@
 /**
- * Architectural Multi-Layer 3D Parallax, GSAP ScrollTrigger & Skill Bars
+ * Cinematic 3D Sculpted Halo Parallax, GSAP ScrollTrigger & Skill Bars
  */
 
 export function initAnimationsAnd3DTilt() {
@@ -24,30 +24,28 @@ export function initAnimationsAnd3DTilt() {
     try {
       gsap.registerPlugin(ScrollTrigger);
 
-      // Smooth Editorial Hero Entrance
       gsap.from('.hero__content > *', {
-        y: 24,
+        y: 26,
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
+        duration: 0.78,
+        stagger: 0.09,
         ease: 'power3.out',
         clearProps: 'transform,opacity'
       });
 
-      gsap.from('.arch-stage > *', {
-        y: 26,
+      gsap.from('.portrait-stage', {
+        y: 32,
         opacity: 0,
-        duration: 0.88,
-        stagger: 0.08,
-        delay: 0.12,
+        scale: 0.96,
+        duration: 0.95,
+        delay: 0.15,
         ease: 'power3.out',
-        clearProps: 'opacity'
+        clearProps: 'transform,opacity'
       });
 
-      // Subtle Scroll Parallax on Desktop
       if (!isMobile) {
-        gsap.to('.about-arch-stage', {
-          y: -16,
+        gsap.to('.about-circle-mask', {
+          y: -14,
           ease: 'none',
           scrollTrigger: {
             trigger: '#about',
@@ -58,11 +56,10 @@ export function initAnimationsAnd3DTilt() {
         });
       }
     } catch {
-      // Safe fallback to IntersectionObserver
+      // Safe fallback to IntersectionObserver below
     }
   }
 
-  // IntersectionObserver Scroll Reveals
   const revealObs = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -76,7 +73,6 @@ export function initAnimationsAnd3DTilt() {
   );
   revealEls.forEach((el) => revealObs.observe(el));
 
-  // Skill Bar Fills
   const skillObs = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -93,27 +89,28 @@ export function initAnimationsAnd3DTilt() {
   );
   skillFills.forEach((el) => skillObs.observe(el));
 
-  // Desktop Multi-Layer Architectural Parallax + Card Tilt (lightweight, omitted on touch-only mobile)
+  // Desktop 3D Depth Parallax on Sculpted Halo Portrait & Cards (kept lightweight on mobile)
   if (!isTouchOnly && !isMobile) {
-    bindLayeredParallax('#hero-arch-stage', 5, 14);
-    bindLayeredParallax('#about-arch-stage', 4, 10);
-    bind3DTilt('.service-card', 5);
-    bind3DTilt('.skill-item', 4);
-    bind3DTilt('.project-card', 4);
-    bind3DTilt('.certificate-card', 4);
+    bindHaloParallax('#hero-portrait-stage', 7, 12);
+    bindHaloParallax('#about-sculpt-stage', 6, 9);
+    bind3DTilt('.service-card', 6);
+    bind3DTilt('.skill-item', 5);
+    bind3DTilt('.project-card', 5);
+    bind3DTilt('.certificate-card', 5);
+    bind3DTilt('.contact-form-card', 3);
   }
 }
 
-function bindLayeredParallax(stageSelector, maxDeg = 5, maxShift = 14) {
+function bindHaloParallax(stageSelector, maxDeg = 7, maxShift = 12) {
   const stage = document.querySelector(stageSelector);
-  if (!stage || stage.dataset.parallaxBound === '1') return;
-  stage.dataset.parallaxBound = '1';
+  if (!stage || stage.dataset.haloBound === '1') return;
+  stage.dataset.haloBound = '1';
 
   const layers = stage.querySelectorAll('[data-depth]');
-  const triggerArea = stage.closest('section') || stage;
+  const area = stage.closest('section') || stage;
 
-  triggerArea.addEventListener('pointermove', (e) => {
-    const rect = triggerArea.getBoundingClientRect();
+  area.addEventListener('pointermove', (e) => {
+    const rect = area.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
@@ -126,20 +123,20 @@ function bindLayeredParallax(stageSelector, maxDeg = 5, maxShift = 14) {
       const depth = Number(layer.dataset.depth) || 1;
       const dx = (x * maxShift * depth).toFixed(1);
       const dy = (y * maxShift * depth).toFixed(1);
-      const baseZ = layer.classList.contains('arch-panel--left')
-        ? -48
-        : layer.classList.contains('arch-panel--right') || layer.classList.contains('about-arch-panel')
+      const baseZ = layer.classList.contains('portrait-halo--ambient') || layer.classList.contains('about-halo--ambient')
+        ? -50
+        : layer.classList.contains('portrait-halo--rim') || layer.classList.contains('about-sculpt-rim')
           ? -24
-          : layer.classList.contains('arch-portrait') || layer.classList.contains('about-arch-portrait')
-            ? 36
-            : layer.classList.contains('hero__identity-card')
+          : layer.classList.contains('portrait-halo--inner-rim')
+            ? 6
+            : layer.classList.contains('hero__floating-tag')
               ? 64
-              : 0;
+              : 28;
       layer.style.transform = `translate3d(${dx}px, ${dy}px, ${baseZ}px)`;
     });
   });
 
-  triggerArea.addEventListener('pointerleave', () => {
+  area.addEventListener('pointerleave', () => {
     stage.style.transform = '';
     layers.forEach((layer) => {
       layer.style.transform = '';
@@ -147,7 +144,7 @@ function bindLayeredParallax(stageSelector, maxDeg = 5, maxShift = 14) {
   });
 }
 
-function bind3DTilt(selector, maxDeg = 5) {
+function bind3DTilt(selector, maxDeg = 6) {
   document.querySelectorAll(selector).forEach((el) => {
     if (el.dataset.tiltBound === '1') return;
     el.dataset.tiltBound = '1';
