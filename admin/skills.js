@@ -28,7 +28,7 @@ export async function renderSkillsModule(container) {
         name: 'icon',
         label: 'Icon',
         type: 'select',
-        options: ['pen-tool', 'palette', 'layers', 'pencil-ruler', 'figma', 'image', 'monitor', 'clapperboard', 'video', 'wand-sparkles', 'type', 'megaphone', 'share-2', 'code', 'film', 'sparkles', 'layout', 'play-circle']
+        options: ['megaphone', 'pen-tool', 'code', 'film', 'sparkles', 'share-2', 'layout', 'image', 'play-circle', 'layers']
       },
       { name: 'description', label: 'Description', type: 'textarea' },
       {

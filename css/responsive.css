@@ -1,15 +1,6 @@
 /* ==========================================================================
    Responsive Breakpoints (Desktop, Tablet, Android 430px, 390px, 360px)
    ========================================================================== */
-@media (max-width: 1120px) {
-  .nav-links {
-    gap: 0.75rem;
-  }
-  .nav-link {
-    font-size: 0.84rem;
-  }
-}
-
 @media (max-width: 1080px) {
   .skills-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -24,7 +15,7 @@
     grid-column: span 2;
   }
   .hero__floating-tag {
-    right: -0.4rem;
+    right: -0.5rem;
   }
 }
 
@@ -34,14 +25,6 @@
   }
   .nav-toggle {
     display: grid;
-  }
-  .brand-logo {
-    flex-shrink: 1;
-  }
-  .brand-logo__text {
-    white-space: normal;
-    line-height: 1.15;
-    font-size: clamp(0.78rem, 2.2vw, 0.98rem);
   }
 }
 
@@ -57,7 +40,7 @@
   }
   .hero__visual {
     order: -1;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
   }
   .portrait-stage,
   .about-sculpt-stage {
@@ -67,23 +50,20 @@
 
 @media (max-width: 680px) {
   .brand-logo {
-    gap: 0.5rem;
-    letter-spacing: 0.04em;
+    max-width: 135px;
+    font-size: 0.96rem;
+    gap: 0.45rem;
   }
   .brand-logo__mark {
-    width: 31px;
-    height: 31px;
-  }
-  .brand-logo__text {
-    font-size: 0.76rem;
+    width: 30px;
+    height: 30px;
   }
   .nav-actions {
     gap: 0.45rem;
-    flex-shrink: 0;
   }
   #nav-cta-wrap .btn {
-    padding: 0.48rem 0.8rem;
-    font-size: 0.76rem;
+    padding: 0.48rem 0.82rem;
+    font-size: 0.78rem;
   }
   .skills-list,
   .projects-grid,
@@ -100,9 +80,9 @@
     gap: 0.8rem;
   }
   .hero__floating-tag {
-    right: 0.35rem;
-    bottom: 0.65rem;
-    padding: 0.56rem 0.85rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.58rem 0.9rem;
   }
   .hero__actions {
     width: 100%;
@@ -120,7 +100,11 @@
   .stats-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .portrait-halo--rim {
-    inset: -10px;
+  .portrait-stage__layer--back {
+    inset: -10px -8px 14px 10px;
+  }
+  .portrait-stage__layer--copper {
+    left: -8px;
+    bottom: -10px;
   }
 }

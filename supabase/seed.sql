@@ -26,7 +26,7 @@ INSERT INTO public.profiles (
 SELECT
   'MOHAMMAD SHAHADAT HOSSEN SAKIB',
   'SAKIB',
-  'Digital Creative | Designer | Developer',
+  'Creative Professional & Multi-Skilled Digital Creator',
   'Creative Professional',
   'I combine creativity, technology and digital strategy to create meaningful digital experiences.',
   'Explore My Work',
@@ -76,13 +76,13 @@ FROM (
   VALUES
     ('Digital Marketing', 'Marketing & Growth', 'megaphone', 'Strategic campaign planning, audience growth, and data-backed digital reach.', 1),
     ('Graphic Design', 'Visual Design', 'pen-tool', 'Clean visual identity, editorial layouts, branding assets, and print-ready graphics.', 2),
-    ('Web Development', 'Engineering', 'monitor', 'Modern responsive websites and interactive front-end digital experiences.', 3),
-    ('Video Editing', 'Production', 'clapperboard', 'Story-driven pacing, clean cuts, color grading, and engaging visual narratives.', 4),
-    ('Content Creation', 'Creative Media', 'wand-sparkles', 'Purposeful digital storytelling crafted across visual and written formats.', 5),
+    ('Web Development', 'Engineering', 'code', 'Modern responsive websites and interactive front-end digital experiences.', 3),
+    ('Video Editing', 'Production', 'film', 'Story-driven pacing, clean cuts, color grading, and engaging visual narratives.', 4),
+    ('Content Creation', 'Creative Media', 'sparkles', 'Purposeful digital storytelling crafted across visual and written formats.', 5),
     ('Social Media Marketing', 'Marketing & Growth', 'share-2', 'Platform-native content systems and consistent audience engagement strategies.', 6),
-    ('UI/UX Design', 'Visual Design', 'pencil-ruler', 'User-centered interfaces, wireframes, and calm, intuitive product experiences.', 7),
+    ('UI/UX Design', 'Visual Design', 'layout', 'User-centered interfaces, wireframes, and calm, intuitive product experiences.', 7),
     ('Adobe Stock Contributor', 'Creative Media', 'image', 'Commercial-grade vector, illustration, and visual asset creation for global licensing.', 8),
-    ('Animation & Motion Graphics', 'Production', 'video', 'Refined motion systems, kinetic typography, and engaging animated visuals.', 9)
+    ('Animation & Motion Graphics', 'Production', 'play-circle', 'Refined motion systems, kinetic typography, and engaging animated visuals.', 9)
 ) AS v(name, category, icon, description, display_order)
 WHERE NOT EXISTS (SELECT 1 FROM public.skills);
 

@@ -26,7 +26,7 @@ export async function renderServicesModule(container) {
         name: 'icon',
         label: 'Icon',
         type: 'select',
-        options: ['layers', 'pen-tool', 'palette', 'pencil-ruler', 'figma', 'monitor', 'clapperboard', 'video', 'wand-sparkles', 'type', 'image', 'megaphone', 'share-2', 'code', 'film', 'sparkles', 'layout', 'play-circle']
+        options: ['layers', 'megaphone', 'pen-tool', 'code', 'film', 'sparkles', 'layout', 'share-2', 'play-circle']
       },
       { name: 'description', label: 'Description', type: 'textarea', required: true },
       {

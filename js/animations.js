@@ -1,11 +1,10 @@
 /**
- * Cinematic 3D Sculpted Halo Parallax, GSAP ScrollTrigger & Skill Bars
+ * Cinematic GSAP + ScrollTrigger Motion, CSS 3D Perspective Tilt & Skill Bars
  */
 
 export function initAnimationsAnd3DTilt() {
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const isTouchOnly = window.matchMedia?.('(hover: none)').matches;
-  const isMobile = window.innerWidth < 920;
 
   const revealEls = document.querySelectorAll('.reveal-up');
   const skillFills = document.querySelectorAll('.skill-fill[data-pct]');
@@ -18,12 +17,14 @@ export function initAnimationsAnd3DTilt() {
     return;
   }
 
+  // Register GSAP ScrollTrigger if loaded
   const gsap = window.gsap;
   const ScrollTrigger = window.ScrollTrigger;
   if (gsap && ScrollTrigger) {
     try {
       gsap.registerPlugin(ScrollTrigger);
 
+      // Hero Entrance Choreography
       gsap.from('.hero__content > *', {
         y: 26,
         opacity: 0,
@@ -34,7 +35,7 @@ export function initAnimationsAnd3DTilt() {
       });
 
       gsap.from('.portrait-stage', {
-        y: 32,
+        y: 34,
         opacity: 0,
         scale: 0.96,
         duration: 0.95,
@@ -43,7 +44,8 @@ export function initAnimationsAnd3DTilt() {
         clearProps: 'transform,opacity'
       });
 
-      if (!isMobile) {
+      // Subtle Scroll Parallax on About portrait
+      if (window.innerWidth >= 920) {
         gsap.to('.about-circle-mask', {
           y: -14,
           ease: 'none',
@@ -60,6 +62,7 @@ export function initAnimationsAnd3DTilt() {
     }
   }
 
+  // IntersectionObserver for smooth scroll reveals across all devices
   const revealObs = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -89,59 +92,16 @@ export function initAnimationsAnd3DTilt() {
   );
   skillFills.forEach((el) => skillObs.observe(el));
 
-  // Desktop 3D Depth Parallax on Sculpted Halo Portrait & Cards (kept lightweight on mobile)
-  if (!isTouchOnly && !isMobile) {
-    bindHaloParallax('#hero-portrait-stage', 7, 12);
-    bindHaloParallax('#about-sculpt-stage', 6, 9);
+  // Desktop 3D Perspective Pointer Tilt across Hero, About, Services, Skills, Projects & Certificates
+  if (!isTouchOnly) {
+    bind3DTilt('.portrait-stage', 9);
+    bind3DTilt('.about-sculpt-stage', 8);
     bind3DTilt('.service-card', 6);
     bind3DTilt('.skill-item', 5);
     bind3DTilt('.project-card', 5);
     bind3DTilt('.certificate-card', 5);
     bind3DTilt('.contact-form-card', 3);
   }
-}
-
-function bindHaloParallax(stageSelector, maxDeg = 7, maxShift = 12) {
-  const stage = document.querySelector(stageSelector);
-  if (!stage || stage.dataset.haloBound === '1') return;
-  stage.dataset.haloBound = '1';
-
-  const layers = stage.querySelectorAll('[data-depth]');
-  const area = stage.closest('section') || stage;
-
-  area.addEventListener('pointermove', (e) => {
-    const rect = area.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-    const rotY = (x * maxDeg * 2).toFixed(2);
-    const rotX = (-y * maxDeg * 2).toFixed(2);
-    stage.style.transform = `perspective(1400px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-
-    layers.forEach((layer) => {
-      const depth = Number(layer.dataset.depth) || 1;
-      const dx = (x * maxShift * depth).toFixed(1);
-      const dy = (y * maxShift * depth).toFixed(1);
-      const baseZ = layer.classList.contains('portrait-halo--ambient') || layer.classList.contains('about-halo--ambient')
-        ? -50
-        : layer.classList.contains('portrait-halo--rim') || layer.classList.contains('about-sculpt-rim')
-          ? -24
-          : layer.classList.contains('portrait-halo--inner-rim')
-            ? 6
-            : layer.classList.contains('hero__floating-tag')
-              ? 64
-              : 28;
-      layer.style.transform = `translate3d(${dx}px, ${dy}px, ${baseZ}px)`;
-    });
-  });
-
-  area.addEventListener('pointerleave', () => {
-    stage.style.transform = '';
-    layers.forEach((layer) => {
-      layer.style.transform = '';
-    });
-  });
 }
 
 function bind3DTilt(selector, maxDeg = 6) {

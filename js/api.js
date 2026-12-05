@@ -12,13 +12,13 @@ import { slugify } from './utils.js';
 const BASELINE_INITIAL_SKILLS = [
   { id: 'init-1', name: 'Digital Marketing', category: 'Marketing & Growth', icon: 'megaphone', description: 'Strategic campaign planning, audience growth, and data-backed digital reach.', percentage: null, display_order: 1, is_visible: true },
   { id: 'init-2', name: 'Graphic Design', category: 'Visual Design', icon: 'pen-tool', description: 'Clean visual identity, editorial layouts, branding assets, and print-ready graphics.', percentage: null, display_order: 2, is_visible: true },
-  { id: 'init-3', name: 'Web Development', category: 'Engineering', icon: 'monitor', description: 'Modern responsive websites and interactive front-end digital experiences.', percentage: null, display_order: 3, is_visible: true },
-  { id: 'init-4', name: 'Video Editing', category: 'Production', icon: 'clapperboard', description: 'Story-driven pacing, clean cuts, color grading, and engaging visual narratives.', percentage: null, display_order: 4, is_visible: true },
-  { id: 'init-5', name: 'Content Creation', category: 'Creative Media', icon: 'wand-sparkles', description: 'Purposeful digital storytelling crafted across visual and written formats.', percentage: null, display_order: 5, is_visible: true },
+  { id: 'init-3', name: 'Web Development', category: 'Engineering', icon: 'code', description: 'Modern responsive websites and interactive front-end digital experiences.', percentage: null, display_order: 3, is_visible: true },
+  { id: 'init-4', name: 'Video Editing', category: 'Production', icon: 'film', description: 'Story-driven pacing, clean cuts, color grading, and engaging visual narratives.', percentage: null, display_order: 4, is_visible: true },
+  { id: 'init-5', name: 'Content Creation', category: 'Creative Media', icon: 'sparkles', description: 'Purposeful digital storytelling crafted across visual and written formats.', percentage: null, display_order: 5, is_visible: true },
   { id: 'init-6', name: 'Social Media Marketing', category: 'Marketing & Growth', icon: 'share-2', description: 'Platform-native content systems and consistent audience engagement strategies.', percentage: null, display_order: 6, is_visible: true },
-  { id: 'init-7', name: 'UI/UX Design', category: 'Visual Design', icon: 'pencil-ruler', description: 'User-centered interfaces, wireframes, and calm, intuitive product experiences.', percentage: null, display_order: 7, is_visible: true },
+  { id: 'init-7', name: 'UI/UX Design', category: 'Visual Design', icon: 'layout', description: 'User-centered interfaces, wireframes, and calm, intuitive product experiences.', percentage: null, display_order: 7, is_visible: true },
   { id: 'init-8', name: 'Adobe Stock Contributor', category: 'Creative Media', icon: 'image', description: 'Commercial-grade vector, illustration, and visual asset creation for global licensing.', percentage: null, display_order: 8, is_visible: true },
-  { id: 'init-9', name: 'Animation & Motion Graphics', category: 'Production', icon: 'video', description: 'Refined motion systems, kinetic typography, and engaging animated visuals.', percentage: null, display_order: 9, is_visible: true }
+  { id: 'init-9', name: 'Animation & Motion Graphics', category: 'Production', icon: 'play-circle', description: 'Refined motion systems, kinetic typography, and engaging animated visuals.', percentage: null, display_order: 9, is_visible: true }
 ];
 
 const BASELINE_NAV = [
@@ -38,7 +38,7 @@ export function getBaselinePortfolioData() {
     profile: {
       full_name: 'MOHAMMAD SHAHADAT HOSSEN SAKIB',
       brand_name: 'SAKIB',
-      professional_title: 'Digital Creative | Designer | Developer',
+      professional_title: 'Creative Professional & Multi-Skilled Digital Creator',
       hero_badge: 'Creative Professional',
       hero_intro: 'I combine creativity, technology and digital strategy to create meaningful digital experiences.',
       hero_cta_primary: 'Explore My Work',

@@ -196,15 +196,17 @@ body {
   gap: 0.65rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(0.84rem, 1.05vw, 1.05rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  letter-spacing: 0.03em;
   color: var(--warm-ivory);
   min-width: 0;
-  flex-shrink: 0;
+  max-width: clamp(140px, 22vw, 240px);
+  flex-shrink: 1;
 }
 
-.brand-logo__text {
+.brand-logo [data-brand-name] {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -217,7 +219,6 @@ body {
   display: grid;
   place-items: center;
   overflow: hidden;
-  flex-shrink: 0;
   border: 1px solid rgba(214, 197, 167, 0.34);
 }
 
@@ -458,7 +459,7 @@ body {
   color: rgba(214, 197, 167, 0.85);
 }
 
-/* Premium Sculpted 3D Halo Portrait Composition */
+/* Dominant 3D Circular Clipping-Mask Portrait (Head Inset, Body Clipped Cleanly) */
 .hero__visual {
   position: relative;
   display: flex;
@@ -474,37 +475,28 @@ body {
   align-items: center;
   justify-content: center;
   transform-style: preserve-3d;
-  transition: transform 260ms var(--ease-out);
+  transition: transform 240ms var(--ease-out);
   will-change: transform;
 }
 
 .portrait-halo {
   position: absolute;
-  border-radius: 50%;
   pointer-events: none;
-  transition: transform 260ms var(--ease-out);
 }
 
-.portrait-halo--ambient {
-  inset: -10%;
-  background: radial-gradient(circle at 46% 42%, rgba(214, 197, 167, 0.22) 0%, rgba(71, 115, 108, 0.24) 46%, transparent 72%);
-  filter: blur(24px);
-  transform: translateZ(-56px);
+.portrait-halo--glow {
+  inset: -4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 197, 167, 0.24) 0%, rgba(71, 115, 108, 0.25) 48%, transparent 72%);
+  filter: blur(20px);
+  transform: translateZ(-48px);
 }
 
-.portrait-halo--rim {
-  inset: -16px;
-  border: 1.5px solid rgba(214, 197, 167, 0.42);
-  box-shadow:
-    0 24px 48px rgba(6, 18, 18, 0.38),
-    inset 0 0 28px rgba(184, 141, 99, 0.14);
+.portrait-halo--ring {
+  inset: -14px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(184, 141, 99, 0.48);
   transform: translateZ(-26px);
-}
-
-.portrait-halo--inner-rim {
-  inset: -6px;
-  border: 1px solid rgba(184, 141, 99, 0.38);
-  transform: translateZ(6px);
 }
 
 .portrait-circle-mask {
@@ -517,14 +509,10 @@ body {
   align-items: flex-end;
   justify-content: center;
   padding-top: 11%;
-  background: radial-gradient(circle at 30% 24%, rgba(214, 197, 167, 0.2) 0%, #1E4D4A 46%, #133332 100%);
-  border: 2.5px solid rgba(214, 197, 167, 0.78);
-  box-shadow:
-    0 12px 0 rgba(12, 30, 29, 0.68),
-    0 34px 70px rgba(4, 12, 12, 0.62),
-    inset 0 12px 32px rgba(214, 197, 167, 0.16);
-  transform: translateZ(28px);
-  transition: transform 260ms var(--ease-out);
+  background-color: #1D4A48;
+  border: 2.5px solid rgba(214, 197, 167, 0.68);
+  box-shadow: 0 6px 0 rgba(16, 42, 41, 0.7), 0 28px 64px rgba(7, 18, 18, 0.56);
+  transform: translateZ(34px);
 }
 
 .portrait-circle-mask img {
@@ -533,23 +521,19 @@ body {
   object-fit: contain;
   object-position: bottom center;
   display: block;
-  filter: drop-shadow(0 -2px 10px rgba(214, 197, 167, 0.22));
 }
 
 .hero__floating-tag {
   position: absolute;
-  right: -1.4rem;
-  bottom: 1.7rem;
-  transform: translateZ(64px);
-  background: rgba(23, 59, 58, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(214, 197, 167, 0.45);
-  border-left: 3px solid var(--warm-copper);
+  right: -1.6rem;
+  bottom: 1.8rem;
+  transform: translateZ(56px);
+  background: rgba(32, 41, 39, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(214, 197, 167, 0.42);
   border-radius: var(--radius-md);
-  padding: 0.76rem 1.08rem;
-  box-shadow: 0 20px 44px rgba(6, 18, 18, 0.48);
-  transition: transform 260ms var(--ease-out);
+  padding: 0.8rem 1.1rem;
+  box-shadow: 0 18px 40px rgba(8, 22, 21, 0.45);
   pointer-events: none;
 }
 
@@ -565,7 +549,7 @@ body {
 .hero__floating-tag strong {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.24rem;
+  font-size: 1.25rem;
   color: var(--champagne);
   letter-spacing: 0.02em;
 }
@@ -594,30 +578,17 @@ body {
   justify-content: center;
   align-items: center;
   transform-style: preserve-3d;
-  transition: transform 260ms var(--ease-out);
+  transition: transform 240ms var(--ease-out);
   will-change: transform;
 }
 
-.about-halo--ambient {
-  position: absolute;
-  inset: -8%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 46% 42%, rgba(71, 115, 108, 0.2) 0%, rgba(23, 59, 58, 0.12) 52%, transparent 74%);
-  filter: blur(18px);
-  transform: translateZ(-42px);
-  pointer-events: none;
-  transition: transform 260ms var(--ease-out);
-}
-
-.about-sculpt-rim {
+.about-sculpt-ring-outer {
   position: absolute;
   inset: -14px;
   border-radius: 50%;
-  border: 1.5px solid rgba(184, 141, 99, 0.56);
-  box-shadow: 0 18px 38px rgba(23, 59, 58, 0.14);
-  transform: translateZ(-20px);
+  border: 1.5px dashed rgba(184, 141, 99, 0.62);
+  transform: translateZ(-26px);
   pointer-events: none;
-  transition: transform 260ms var(--ease-out);
 }
 
 .about-circle-mask {
@@ -631,14 +602,10 @@ body {
   align-items: flex-end;
   justify-content: center;
   padding-top: 11%;
-  background: radial-gradient(circle at 30% 24%, rgba(214, 197, 167, 0.18) 0%, #1E4B49 48%, #143635 100%);
+  background-color: #173B3A;
   border: 2.5px solid var(--warm-copper);
-  box-shadow:
-    0 10px 0 rgba(23, 59, 58, 0.26),
-    0 28px 56px rgba(23, 59, 58, 0.28),
-    inset 0 10px 28px rgba(214, 197, 167, 0.14);
-  transform: translateZ(26px);
-  transition: transform 260ms var(--ease-out);
+  box-shadow: 0 6px 0 rgba(23, 59, 58, 0.28), 0 26px 52px rgba(23, 59, 58, 0.26);
+  transform: translateZ(28px);
 }
 
 .about-circle-mask img {
@@ -647,7 +614,6 @@ body {
   object-fit: contain;
   object-position: bottom center;
   display: block;
-  filter: drop-shadow(0 -2px 10px rgba(214, 197, 167, 0.18));
 }
 
 .about-content {

@@ -86,33 +86,7 @@ export async function initHeroThreeScene(canvas) {
   panelB.rotation.set(-0.06, -0.22, 0.08);
   stageGroup.add(panelB);
 
-  // 2. Sculpted Warm Copper Architectural Dual Rings & 3D Geometric Accents
-  const copperRingMat = new THREE.MeshStandardMaterial({
-    color: 0xb88d63,
-    transparent: true,
-    opacity: 0.48,
-    roughness: 0.24,
-    metalness: 0.72
-  });
-  const copperRing = new THREE.Mesh(new THREE.TorusGeometry(2.25, 0.032, 16, 72), copperRingMat);
-  copperRing.position.set(2.85, 0.1, -3.1);
-  copperRing.rotation.set(0.6, 0.45, 0.15);
-  stageGroup.add(copperRing);
-
-  const innerRing = new THREE.Mesh(
-    new THREE.TorusGeometry(1.55, 0.02, 14, 64),
-    new THREE.MeshStandardMaterial({
-      color: 0xd6c5a7,
-      transparent: true,
-      opacity: 0.34,
-      roughness: 0.3,
-      metalness: 0.6
-    })
-  );
-  innerRing.position.set(2.85, 0.1, -2.5);
-  innerRing.rotation.set(-0.4, 0.65, 0.2);
-  stageGroup.add(innerRing);
-
+  // 2. Sculpted 3D Geometric Accents (thread-like torus rings behind portrait removed)
   const leftPrismMat = new THREE.MeshStandardMaterial({
     color: 0xd6c5a7,
     wireframe: true,
@@ -215,10 +189,6 @@ export async function initHeroThreeScene(canvas) {
 
     panelA.position.y = 0.25 + Math.sin(t * 0.65) * 0.15;
     panelB.position.y = -0.75 + Math.cos(t * 0.55) * 0.12;
-    copperRing.rotation.z = 0.15 + t * 0.09;
-    copperRing.rotation.y = 0.45 + Math.sin(t * 0.4) * 0.12;
-    innerRing.rotation.z = -t * 0.11;
-    innerRing.rotation.x = -0.4 + Math.cos(t * 0.45) * 0.12;
     leftPrism.rotation.x = t * 0.14;
     leftPrism.rotation.y = t * 0.2;
     floatingCube.rotation.x = t * 0.16;
