@@ -26,7 +26,7 @@ INSERT INTO public.profiles (
 SELECT
   'MOHAMMAD SHAHADAT HOSSEN SAKIB',
   'SAKIB',
-  'Creative Professional & Multi-Skilled Digital Creator',
+  'Digital Creative | Designer | Developer',
   'Creative Professional',
   'I combine creativity, technology and digital strategy to create meaningful digital experiences.',
   'Explore My Work',

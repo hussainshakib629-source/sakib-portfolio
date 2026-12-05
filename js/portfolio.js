@@ -150,12 +150,12 @@ export function renderHero(profile) {
       : escapeHtml(fullName);
   }
 
-  if (roleEl) roleEl.textContent = profile.professional_title || '';
+  if (roleEl) roleEl.textContent = profile.professional_title || 'Digital Creative | Designer | Developer';
   if (introEl) introEl.textContent = profile.hero_intro || '';
 
   if (taglineEl) {
     const tag = String(profile.hero_tagline || 'Dream Create Grow').trim();
-    taglineEl.innerHTML = `<span>Creative Ethos</span><strong>${escapeHtml(tag)}</strong>`;
+    taglineEl.innerHTML = `<span class="hero__identity-dot"></span><div><span>Creative Ethos</span><strong>${escapeHtml(tag)}</strong></div>`;
   }
 
   if (actionsEl) {
@@ -212,7 +212,7 @@ export function renderAbout(profile) {
   if (bioEl) {
     bioEl.textContent =
       profile.bio ||
-      `${profile.full_name || 'Mohammad Shahadat Hossen Sakib'} — ${profile.professional_title || 'Creative Professional'}. Biography can be updated anytime from the Admin Dashboard.`;
+      `${profile.full_name || 'Mohammad Shahadat Hossen Sakib'} — ${profile.professional_title || 'Digital Creative | Designer | Developer'}. Biography can be updated anytime from the Admin Dashboard.`;
   }
 
   if (pillarsEl) {

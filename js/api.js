@@ -38,7 +38,7 @@ export function getBaselinePortfolioData() {
     profile: {
       full_name: 'MOHAMMAD SHAHADAT HOSSEN SAKIB',
       brand_name: 'SAKIB',
-      professional_title: 'Creative Professional & Multi-Skilled Digital Creator',
+      professional_title: 'Digital Creative | Designer | Developer',
       hero_badge: 'Creative Professional',
       hero_intro: 'I combine creativity, technology and digital strategy to create meaningful digital experiences.',
       hero_cta_primary: 'Explore My Work',

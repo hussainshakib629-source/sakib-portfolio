@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   full_name text NOT NULL DEFAULT 'MOHAMMAD SHAHADAT HOSSEN SAKIB',
   brand_name text NOT NULL DEFAULT 'SAKIB',
-  professional_title text NOT NULL DEFAULT 'Creative Professional & Multi-Skilled Digital Creator',
+  professional_title text NOT NULL DEFAULT 'Digital Creative | Designer | Developer',
   hero_badge text NOT NULL DEFAULT 'Creative Professional',
   hero_intro text NOT NULL DEFAULT 'I combine creativity, technology and digital strategy to create meaningful digital experiences.',
   hero_cta_primary text NOT NULL DEFAULT 'Explore My Work',

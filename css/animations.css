@@ -12,10 +12,10 @@
 
 @keyframes floatSlow {
   0%, 100% {
-    transform: translateZ(56px) translateY(0px);
+    transform: translateZ(64px) translateY(0px);
   }
   50% {
-    transform: translateZ(56px) translateY(-7px);
+    transform: translateZ(64px) translateY(-6px);
   }
 }
 
